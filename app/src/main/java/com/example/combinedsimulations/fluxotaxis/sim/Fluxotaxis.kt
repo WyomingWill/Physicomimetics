@@ -20,6 +20,15 @@ import kotlin.math.sin
  */
 class SwarmController(private val map: WorldMap, private val plume: PlumeSimulator) {
 
+    /** How many agents actually had a casting force applied to them during the current
+     *  tick -- covers both standalone Casting mode and every other algorithm's fallback
+     *  into casting when it has no signal. Reset at the top of step() each tick; the UI
+     *  (FluxotaxisSimulation/FluxotaxisActivity) uses this to show a live "N agents
+     *  currently casting" note, appearing/disappearing tick to tick rather than being
+     *  baked into the base status message. */
+    var castingAgentCount: Int = 0
+        private set
+
     /** Port of place_agents(): rings agents out from (lx,ly), skipping obstacles/overlaps.
      *  Casting direction is randomized once per placement (one direction for the whole
      *  swarm, not per-agent -- a per-agent random direction would have the swarm
@@ -379,6 +388,7 @@ class SwarmController(private val map: WorldMap, private val plume: PlumeSimulat
         if (Scenario.CASTING_ENABLED) {
             agent.u += longitude * Scenario.AP_FGOAL
             agent.v += latitude * Scenario.AP_FGOAL
+            castingAgentCount++
         }
     }
 
@@ -475,6 +485,7 @@ class SwarmController(private val map: WorldMap, private val plume: PlumeSimulat
     // ----- CPT algorithm drivers (port of cpt_anemo/cpt_casto/cpt_chemo/cpt_fluxo/cpt_stayo) -----
 
     fun step(swarm: Swarm, algorithm: CptAlgorithm) {
+        castingAgentCount = 0
         apMaintainFormation(swarm)
         for (agent in swarm.agents) {
             when (algorithm) {

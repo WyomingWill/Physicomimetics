@@ -19,7 +19,7 @@ class FluxotaxisActivity : AppCompatActivity() {
     private lateinit var simulationView: FluxotaxisSimulationView
     private lateinit var simulation: FluxotaxisSimulation
     private var simulationJob: Job? = null
-    private var speedStepsPerSecond = 15
+    private var ticksPerUpdate = 1
 
     /**
      * Wind direction presets. Values here are NOT the literal MEAN_U/MEAN_V from the
@@ -134,8 +134,8 @@ class FluxotaxisActivity : AppCompatActivity() {
             findViewById<android.widget.TextView>(R.id.labelAgents).text = "Agents: " + value.toInt()
         }
         findViewById<Slider>(R.id.sliderSpeed).addOnChangeListener { _, value, _ ->
-            speedStepsPerSecond = value.toInt().coerceIn(1, 60)
-            findViewById<android.widget.TextView>(R.id.labelSpeed).text = "Speed (steps/sec): " + value.toInt()
+            ticksPerUpdate = value.toInt()
+            findViewById<android.widget.TextView>(R.id.labelSpeed).text = "Ticks per Update: " + value.toInt()
         }
 
         findViewById<SwitchMaterial>(R.id.switchVectors).setOnCheckedChangeListener { _, checked ->
@@ -209,7 +209,7 @@ class FluxotaxisActivity : AppCompatActivity() {
         simulationJob = lifecycleScope.launch {
             while (isActive) {
                 try {
-                    simulation.step()
+                    repeat(ticksPerUpdate) { simulation.step() }
                 } catch (ex: Exception) {
                     // Without this, an exception here would silently kill the coroutine --
                     // the button would still say "Pause" but nothing would progress, with
@@ -224,7 +224,7 @@ class FluxotaxisActivity : AppCompatActivity() {
                 withContext(Dispatchers.Main) {
                     simulationView.invalidate()
                 }
-                delay((1000L / speedStepsPerSecond.coerceIn(1, 60)))
+                delay(16)
             }
         }
     }

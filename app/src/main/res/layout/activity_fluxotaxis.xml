@@ -19,7 +19,7 @@
         <com.google.android.material.tabs.TabItem
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Fluxotaxis" />
+            android:text="Chemical Plume Tracing" />
 
         <com.google.android.material.tabs.TabItem
             android:layout_width="wrap_content"
@@ -168,10 +168,10 @@
                     </LinearLayout>
 
                     <TextView android:id="@+id/labelSpeed" android:layout_width="match_parent" android:layout_height="wrap_content"
-                        android:text="Speed (steps/sec): 15" android:textColor="#FFFFFF" android:layout_marginTop="8dp" />
+                        android:text="Ticks per Update: 1" android:textColor="#FFFFFF" android:layout_marginTop="8dp" />
                     <com.google.android.material.slider.Slider android:id="@+id/sliderSpeed"
                         android:layout_width="match_parent" android:layout_height="wrap_content"
-                        android:valueFrom="1" android:valueTo="60" android:value="15" android:stepSize="1" />
+                        android:valueFrom="1" android:valueTo="50" android:value="1" android:stepSize="1" />
 
                 </LinearLayout>
             </ScrollView>

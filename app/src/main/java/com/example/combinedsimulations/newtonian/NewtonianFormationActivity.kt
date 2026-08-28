@@ -18,7 +18,7 @@ class NewtonianFormationActivity : AppCompatActivity() {
     private val infoText = """
         WHAT IS IT?
 
-        Like Particle Formation, but particles self-organize using a "split Newtonian" force law - attractive when farther than the desired separation, repulsive when closer, following an inverse-square relationship similar to gravity.
+        Like Lennard-Jones Formations, but particles self-organize using a "split Newtonian" force law - attractive when farther than the desired separation, repulsive when closer, following an inverse-square relationship similar to gravity.
 
         HOW IT WORKS
 

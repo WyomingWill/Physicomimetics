@@ -11,6 +11,8 @@ import com.example.combinedsimulations.dinos.DinosActivity
 import com.example.combinedsimulations.apo.ApoActivity
 import com.example.combinedsimulations.perfect.PerfectFormationActivity
 import com.example.combinedsimulations.fluxotaxis.FluxotaxisActivity
+import com.example.combinedsimulations.chain.ChainFormationActivity
+import com.example.combinedsimulations.honeycomb.HoneycombActivity
 
 class MainMenuActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -47,6 +49,14 @@ class MainMenuActivity : AppCompatActivity() {
 
         findViewById<android.view.View>(R.id.btnFluxotaxis).setOnClickListener {
             startActivity(Intent(this, FluxotaxisActivity::class.java))
+        }
+
+        findViewById<android.view.View>(R.id.btnChainFormation).setOnClickListener {
+            startActivity(Intent(this, ChainFormationActivity::class.java))
+        }
+
+        findViewById<android.view.View>(R.id.btnHoneycomb).setOnClickListener {
+            startActivity(Intent(this, HoneycombActivity::class.java))
         }
     }
 }

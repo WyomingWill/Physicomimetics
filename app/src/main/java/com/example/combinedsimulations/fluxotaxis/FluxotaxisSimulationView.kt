@@ -148,7 +148,12 @@ class FluxotaxisSimulationView @JvmOverloads constructor(
         canvas.drawRect(0f, 0f, drawnWidth, drawnHeight, borderPaint)
         canvas.restore()
 
-        canvas.drawText(sim.statusMessage, 24f, height - 24f, statusPaint)
+        val castingCount = engine?.castingAgentCount ?: 0
+        val castingNote = if (castingCount > 0) {
+            val agentWord = if (castingCount == 1) "agent" else "agents"
+            "  |  $castingCount $agentWord currently casting"
+        } else ""
+        canvas.drawText(sim.statusMessage + castingNote, 24f, height - 24f, statusPaint)
     }
 
     private fun drawObstacles(canvas: Canvas, map: WorldMap, dim: Int) {

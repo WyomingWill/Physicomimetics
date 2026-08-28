@@ -102,11 +102,11 @@ class ApoSimulation {
             val ddy = centerOfMassY - last.second
             if (ddx * ddx + ddy * ddy > trailMinDistance * trailMinDistance) {
                 comTrail.add(centerOfMassX to centerOfMassY)
-                // Was 500. Recording stays at 1 dot per screen pixel of movement
-                // (ApoActivity's trailMinDistance, unchanged); this cap alone is what
-                // delivers ~10x more dots, by letting the trail remember 10x more
-                // travel distance before old points get evicted.
-                if (comTrail.size > 5000) comTrail.removeAt(0)
+                // Was 500, then 5000 (10x, to make the trail 10x denser at the same
+                // recording granularity), now 10000 (2x that) to double the trail's
+                // length again -- same 1-dot-per-screen-pixel recording, just
+                // remembering twice as much travel distance before old points evict.
+                if (comTrail.size > 10000) comTrail.removeAt(0)
             }
         }
     }

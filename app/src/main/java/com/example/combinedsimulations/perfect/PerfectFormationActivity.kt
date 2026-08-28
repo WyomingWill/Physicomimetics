@@ -17,7 +17,7 @@ class PerfectFormationActivity : AppCompatActivity() {
     private val infoText = """
         WHAT IS IT?
 
-        An extension of the Split Newtonian Formation model, from Chapter 4 of "Physicomimetics: Physics-Based Swarm Intelligence." Instead of letting a lattice emerge purely from local rules, this model deliberately engineers a perfect, defect-free square or triangular lattice.
+        An extension of the Split Newtonian Formations model, from Chapter 4 of "Physicomimetics: Physics-Based Swarm Intelligence." Instead of letting a lattice emerge purely from local rules, this model deliberately engineers a perfect, defect-free square or triangular lattice.
 
         HOW IT WORKS
 

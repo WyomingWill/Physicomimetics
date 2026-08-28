@@ -33,6 +33,13 @@ class SimulationEngine(
     var emitterFound: Boolean = false
         private set
 
+    /** How many agents had casting force applied this tick, or 0 if the selected
+     *  algorithm is already literally "Casting" (in which case the status message
+     *  already says so -- no need for a redundant note). Covers every algorithm's
+     *  fallback into casting when it has no signal, not just standalone Casting mode. */
+    val castingAgentCount: Int
+        get() = if (algorithm != CptAlgorithm.CASTING) controller.castingAgentCount else 0
+
     init {
         Scenario.SOURCE_EX = sourceX
         Scenario.SOURCE_EY = sourceY

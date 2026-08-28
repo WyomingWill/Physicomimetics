@@ -4,6 +4,7 @@ import android.content.Context
 import android.graphics.*
 import android.util.AttributeSet
 import android.view.View
+import kotlin.math.min
 
 class SimulationView @JvmOverloads constructor(
     context: Context,
@@ -18,7 +19,6 @@ class SimulationView @JvmOverloads constructor(
     private val violetPaint = Paint().apply { color = Color.rgb(138, 43, 226); style = Paint.Style.FILL; isAntiAlias = true }
     private val goalPaint = Paint().apply { color = Color.rgb(135, 206, 235); style = Paint.Style.FILL; isAntiAlias = true }
     private val obstaclePaint = Paint().apply { color = Color.GREEN; style = Paint.Style.FILL; isAntiAlias = true }
-    private val centerOfMassPaint = Paint().apply { color = Color.RED; style = Paint.Style.FILL; isAntiAlias = true }
     private val backgroundPaint = Paint().apply { color = Color.BLACK; style = Paint.Style.FILL }
     private val textPaint = Paint().apply { color = Color.WHITE; textSize = 30f; isAntiAlias = true }
 
@@ -42,7 +42,13 @@ class SimulationView @JvmOverloads constructor(
     override fun onSizeChanged(w: Int, h: Int, oldw: Int, oldh: Int) {
         super.onSizeChanged(w, h, oldw, oldh)
         simulation?.let { sim ->
-            scaleX = w / sim.getWorldWidth()
+            // See HoneycombSimulationView for the full explanation: deriving scale from
+            // width alone assumes this view's height can accommodate worldHeight at
+            // that scale, but the view has a fixed small height (260dp) while its width
+            // spans the device -- content overflows vertically and gets silently
+            // clipped, which reads as horizontal stretching even though nothing was
+            // actually stretched.
+            scaleX = min(w / sim.getWorldWidth(), h / sim.getWorldHeight())
             scaleY = scaleX
             offsetX = w / 2f
             offsetY = h / 2f
@@ -53,10 +59,6 @@ class SimulationView @JvmOverloads constructor(
         super.onDraw(canvas)
         canvas.drawRect(0f, 0f, width.toFloat(), height.toFloat(), backgroundPaint)
         val sim = simulation ?: return
-
-        val comScreenX = sim.centerOfMassX * scaleX + offsetX
-        val comScreenY = sim.centerOfMassY * scaleY + offsetY
-        canvas.drawCircle(comScreenX, comScreenY, 12f, centerOfMassPaint)
 
         for (goal in sim.getGoals()) {
             val x = goal.position.x * scaleX + offsetX

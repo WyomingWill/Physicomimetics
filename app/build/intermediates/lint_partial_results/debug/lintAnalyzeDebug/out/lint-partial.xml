@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<incidents format="6" by="lint 8.13.2" type="partial_results">
+    <map id="UnsafeIntentLaunch">
+            <map id="unprotected">
+                <entry
+                    name="com.example.combinedsimulations.MainMenuActivity"
+                    boolean="true"/>
+            </map>
+    </map>
+    <map id="UnusedResources">
+        <entry
+            name="model"
+            string="color[fluxo_switch_thumb(U),fluxo_accent_cyan(U),fluxo_switch_track(U),fluxo_switch_track_off(U),fluxo_spinner_bg(U),fluxo_accent_teal_bright(U),fluxo_text_light(U),fluxo_button_fill(U),fluxo_track_inactive(U)],drawable[ic_launcher(U),fluxo_dropdown_arrow(U),fluxo_spinner_background(U)],id[tabLayout(U),interfaceContainer(U),simulationView(U),controlsScrollView(D),btnSetup(U),btnStart(U),btnStop(U),btnClearPatches(U),btnZoomIn(U),btnResetZoom(U),labelRobots(U),sliderRobots(U),labelTicksPerUpdate(U),sliderTicksPerUpdate(U),labelForceMax(U),sliderForceMax(U),labelFriction(U),sliderFriction(U),labelTimeStep(U),sliderTimeStep(U),labelSeparation(U),sliderSeparation(U),labelNoise(U),sliderNoise(U),infoContainer(U),infoText(U),btnClear(U),btnAddParticle(U),btnRemoveParticle(U),labelParticles(U),sliderParticles(U),labelMajorAxis(U),sliderMajorAxis(U),labelMinorAxis(U),sliderMinorAxis(U),labelPower(U),sliderPower(U),labelObstacleForce(U),sliderObstacleForce(U),btnRunDinos(U),btnMoveDrones(U),btnToggleGoal(U),btnToggleMinMax(U),labelDrones(U),sliderDrones(U),labelSeed(U),sliderSeed(U),labelDinos(U),sliderDinos(U),labelGoalForce(U),sliderGoalForce(U),btnRun(U),btnResetSwarm(U),btnNewScenario(U),labelDimension(U),sliderDimension(U),labelObstacles(U),sliderObstacles(U),labelObstacleSize(U),sliderObstacleSize(U),btnGenerateMap(U),switchLogScale(U),spinnerWindDirection(U),labelTurbulence(U),sliderTurbulence(U),switchVectors(U),vectorOptionsGroup(U),labelVectorSpacing(U),sliderVectorSpacing(U),switchMatchedScale(U),labelAgents(U),sliderAgents(U),spinnerAlgorithm(U),switchCasting(U),labelSpeed(U),sliderSpeed(U),histogramView(U),btnResample(U),labelWallVelocity(U),sliderWallVelocity(U),labelTemperature(U),sliderTemperature(U),labelDelay(U),sliderDelay(U),btnNewtonianFormation(U),btnParticleFormation(U),btnUniformCoverage(U),btnKineticTheory(U),btnDinos(U),btnApo(U),btnPerfectFormation(U),btnFluxotaxis(U),btnChainFormation(U),btnHoneycomb(U),btnDisableParticle(U),btnToggleFormation(U),labelGravitationalConstant(U),sliderGravitationalConstant(U),labelLJConstant(U),sliderLJConstant(U),labelMeanFreePath(U),sliderMeanFreePath(U)],layout[activity_apo(U),activity_chain_formation(U),activity_dinos(U),activity_fluxotaxis(U),activity_honeycomb(U),activity_kinetic_theory(U),activity_main_menu(U),activity_newtonian_formation(U),activity_particle_formation(U),activity_perfect_formation(U),activity_uniform_coverage(U),fluxo_spinner_dropdown_item(U),fluxo_spinner_item(U)],style[AppTheme(U),Widget_Fluxo_Button(U),Widget_MaterialComponents_Button(R),Widget_Fluxo_Slider(U),Widget_MaterialComponents_Slider(R),Theme_MaterialComponents_DayNight_NoActionBar(R)];0^1,2^1^3,a^1,b^4^1^a,75^1^5^0^2^b,7d^4^6,7e^6,7f^84^80^82,80^81^7^6,82^83^1^8;;;"/>
+    </map>
+
+</incidents>

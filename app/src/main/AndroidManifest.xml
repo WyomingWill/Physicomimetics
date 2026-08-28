@@ -21,13 +21,13 @@
 
         <activity
             android:name=".particle.ParticleFormationActivity"
-            android:label="Particle Formation"
+            android:label="Lennard-Jones Formations"
             android:exported="false"
             android:screenOrientation="fullSensor" />
 
         <activity
             android:name=".newtonian.NewtonianFormationActivity"
-            android:label="Split Newtonian Formation"
+            android:label="Split Newtonian Formations"
             android:exported="false"
             android:screenOrientation="fullSensor" />
 
@@ -39,7 +39,7 @@
 
         <activity
             android:name=".kinetic.KineticTheoryActivity"
-            android:label="Kinetic Theory"
+            android:label="Kinetic Theory (Couette Flow)"
             android:exported="false"
             android:screenOrientation="fullSensor" />
 
@@ -57,13 +57,25 @@
 
         <activity
             android:name=".perfect.PerfectFormationActivity"
-            android:label="Perfect Lattice Formation"
+            android:label="Perfect Lattice Formations"
             android:exported="false"
             android:screenOrientation="fullSensor" />
 
         <activity
             android:name=".fluxotaxis.FluxotaxisActivity"
-            android:label="Fluxotaxis"
+            android:label="Chemical Plume Tracing"
+            android:exported="false"
+            android:screenOrientation="fullSensor" />
+
+        <activity
+            android:name=".chain.ChainFormationActivity"
+            android:label="Chain Formations"
+            android:exported="false"
+            android:screenOrientation="fullSensor" />
+
+        <activity
+            android:name=".honeycomb.HoneycombActivity"
+            android:label="Honeycomb Formations"
             android:exported="false"
             android:screenOrientation="fullSensor" />
 

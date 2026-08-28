@@ -14,6 +14,7 @@ class DinosActivity : AppCompatActivity() {
     private lateinit var simulation: DinosSimulation
     private var dinoJob: Job? = null
     private var droneJob: Job? = null
+    private var ticksPerUpdate = 1
 
     private val infoText = """
         WHAT IS IT?
@@ -26,7 +27,7 @@ class DinosActivity : AppCompatActivity() {
 
         HOW TO USE IT
 
-        Tap Setup, then Run Dinos to let the chemical trail build up (animates 100 steps), then Move Drones to send the formation toward the goal - it stops automatically when a drone arrives. Toggle Min/Max switches between minimizing and maximizing chemical exposure. Toggle Goal turns the pull toward the goal on and off.
+        Tap Setup, then Run Dinos to let the chemical trail build up (animates 100 steps), then Move Drones to send the formation toward the goal - it stops automatically when a drone arrives. Toggle Min/Max switches between minimizing and maximizing chemical exposure. Toggle Goal turns the pull toward the goal on and off. Ticks per Update lets you run several simulation steps per screen update, since it can be slow at high dino/drone counts.
     """.trimIndent()
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -138,13 +139,22 @@ class DinosActivity : AppCompatActivity() {
             findViewById<android.widget.TextView>(R.id.labelGoalForce).text =
                 String.format("Goal Force: %.2f", value)
         }
+
+        findViewById<Slider>(R.id.sliderTicksPerUpdate).addOnChangeListener { _, value, _ ->
+            ticksPerUpdate = value.toInt()
+            findViewById<android.widget.TextView>(R.id.labelTicksPerUpdate).text =
+                "Ticks per Update: " + value.toInt()
+        }
     }
 
     private fun startDinoRun() {
         if (dinoJob?.isActive == true) return
         dinoJob = lifecycleScope.launch {
-            repeat(100) {
-                simulation.dinoStep()
+            var stepsRemaining = 100
+            while (stepsRemaining > 0 && isActive) {
+                val batch = minOf(ticksPerUpdate, stepsRemaining)
+                repeat(batch) { simulation.dinoStep() }
+                stepsRemaining -= batch
                 withContext(Dispatchers.Main) { simulationView.invalidate() }
                 delay(16)
             }
@@ -160,7 +170,11 @@ class DinosActivity : AppCompatActivity() {
         if (droneJob?.isActive == true) return
         droneJob = lifecycleScope.launch {
             while (isActive) {
-                val done = simulation.moveDronesStep()
+                var done = false
+                for (i in 0 until ticksPerUpdate) {
+                    done = simulation.moveDronesStep()
+                    if (done) break
+                }
                 withContext(Dispatchers.Main) { simulationView.invalidate() }
                 if (done) break
                 delay(16)

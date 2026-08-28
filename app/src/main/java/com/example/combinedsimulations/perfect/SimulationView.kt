@@ -4,6 +4,7 @@ import android.content.Context
 import android.graphics.*
 import android.util.AttributeSet
 import android.view.View
+import kotlin.math.min
 
 class SimulationView @JvmOverloads constructor(
     context: Context,
@@ -15,7 +16,6 @@ class SimulationView @JvmOverloads constructor(
 
     private val whitePaint = Paint().apply { color = Color.WHITE; style = Paint.Style.FILL; isAntiAlias = true }
     private val yellowPaint = Paint().apply { color = Color.YELLOW; style = Paint.Style.FILL; isAntiAlias = true }
-    private val trailPaint = Paint().apply { color = Color.RED; style = Paint.Style.FILL; isAntiAlias = true }
     private val backgroundPaint = Paint().apply { color = Color.BLACK; style = Paint.Style.FILL }
     private val textPaint = Paint().apply { color = Color.WHITE; textSize = 30f; isAntiAlias = true }
 
@@ -31,7 +31,13 @@ class SimulationView @JvmOverloads constructor(
     override fun onSizeChanged(w: Int, h: Int, oldw: Int, oldh: Int) {
         super.onSizeChanged(w, h, oldw, oldh)
         simulation?.let { sim ->
-            scaleX = w / sim.getWorldSize()
+            // See HoneycombSimulationView (in the honeycomb module) for the full
+            // explanation: deriving scale from width alone assumes this view's height
+            // can accommodate the same world extent at that scale, but the view has a
+            // fixed small height (260dp) while its width spans the device -- content
+            // overflows vertically and gets silently clipped, which reads as horizontal
+            // stretching even though nothing was actually stretched.
+            scaleX = min(w, h) / sim.getWorldSize()
             scaleY = scaleX
             offsetX = w / 2f
             offsetY = h / 2f
@@ -43,12 +49,6 @@ class SimulationView @JvmOverloads constructor(
         canvas.drawRect(0f, 0f, width.toFloat(), height.toFloat(), backgroundPaint)
 
         val sim = simulation ?: return
-
-        for ((tx, ty) in sim.comTrail) {
-            val x = tx * scaleX + offsetX
-            val y = -ty * scaleY + offsetY
-            canvas.drawCircle(x, y, (4f * scaleX).coerceAtLeast(2f), trailPaint)
-        }
 
         for (particle in sim.getParticles()) {
             val x = particle.x * scaleX + offsetX
