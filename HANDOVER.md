@@ -1,5 +1,11 @@
 # Physicomimetics — Technical Handover
 
+> **Update 2026-12-04:** this document predates the Google Play preparation. Since then:
+> applicationId is `com.wyomingwill.physicomimetics`, compileSdk/targetSdk are 36, release
+> signing is configured, root layouts use `fitsSystemWindows`, and the app is in closed
+> testing review. See the "Google Play release status" section of `CLAUDE.md`, which takes
+> precedence where the two differ.
+
 Android app, `com.example.combinedsimulations`. Handover for a fresh chat session
 (previous session hit memory/context lag after a long iterative development history).
 A full project zip and a `CLAUDE.md` (project conventions + NetLogo-porting lessons) were
