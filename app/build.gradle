@@ -3,20 +3,44 @@ plugins {
     id 'org.jetbrains.kotlin.android'
 }
 
+// Release signing: reads keystore.properties from the project root if it exists.
+// That file holds passwords, so it is in .gitignore and never goes to GitHub.
+def keystorePropertiesFile = rootProject.file("keystore.properties")
+def keystoreProperties = new Properties()
+if (keystorePropertiesFile.exists()) {
+    keystorePropertiesFile.withInputStream { keystoreProperties.load(it) }
+}
+
 android {
     namespace 'com.example.combinedsimulations'
-    compileSdk 35
+    compileSdk 36
 
     defaultConfig {
-        applicationId "com.example.combinedsimulations"
+        // The Play Store ID. Permanent once uploaded to Google Play.
+        // (namespace above is only the Kotlin package and can stay as-is.)
+        applicationId "com.wyomingwill.physicomimetics"
         minSdk 24
-        targetSdk 35
+        targetSdk 36
         versionCode 1
         versionName "1.0"
     }
 
+    signingConfigs {
+        release {
+            if (keystorePropertiesFile.exists()) {
+                storeFile file(keystoreProperties['storeFile'])
+                storePassword keystoreProperties['storePassword']
+                keyAlias keystoreProperties['keyAlias']
+                keyPassword keystoreProperties['keyPassword']
+            }
+        }
+    }
+
     buildTypes {
         release {
+            if (keystorePropertiesFile.exists()) {
+                signingConfig signingConfigs.release
+            }
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }
