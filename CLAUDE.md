@@ -1,10 +1,61 @@
 # Physicomimetics (Android)
 
-Kotlin, View-based Android app (package `com.example.combinedsimulations`) hosting a suite
+Kotlin, View-based Android app (Kotlin package/namespace `com.example.combinedsimulations`;
+Play Store applicationId `com.wyomingwill.physicomimetics`) hosting a suite
 of swarm-robotics / artificial-physics simulations, most of them ported from William
 Spears' NetLogo teaching models (see *Physicomimetics: Physics-Based Swarm Intelligence*).
 No Compose in this app — everything is `android.view.View` subclasses drawing on a
 `Canvas`, wired up from `AppCompatActivity`s with plain XML layouts.
+
+## Google Play release status (read first in a new chat)
+
+The owner (William Spears) has limited Android Studio / GitHub / Play Console experience:
+give click-by-click instructions, one phase at a time, and ask him to report back.
+His machine: Ubuntu, Android Studio, project cloned at
+`~/AndroidStudioProjects/Physicomimetics-play`; Samsung phone and tablet for testing;
+moves files to devices with KDE Connect.
+
+**Status as of 2026-12-04:** Release `1 (1.0)` submitted to the **Closed testing (Alpha)**
+track and **in review**. This answered Google's "inactive developer account" warning
+(deadline was 2027-01-02; the fix was submitting an app for review). Personal accounts
+created after 2023-11-13 must run a closed test with **12+ testers opted in for 14
+continuous days** before applying for production. Tester email list in Play Console:
+"Physicomimetics Tester" (3 addresses so far, needs 12+, aim for ~15).
+
+**Next steps:**
+1. Wait for Google's approval email for the closed test.
+2. Collect testers' Gmail addresses; add them under Test and release > Testing >
+   Closed testing > Manage track > Testers (click the arrow on the list row).
+3. After approval, send testers the opt-in link ("How testers join your test" >
+   Copy link) with a note to stay opted in for 14 days. Offer to draft the message.
+4. Ship one small update during the 14 days (shows active maintenance). Open item from
+   the owner: some on-screen **font sizes look too large**; get specifics/screenshots.
+5. After 14 days with 12+ testers, apply for production from the Dashboard (Google asks
+   questions about the test; answer concretely).
+6. Later, optional: Android Gradle Plugin upgrade (owner declined the 9.x prompt for now),
+   R8 shrinking (`minifyEnabled`), deleting the unrelated old draft app "AP_LJ".
+
+**Release rules:**
+- `applicationId` is permanent on Play. Do not change it. The Kotlin `namespace` can stay.
+- **Every upload needs a higher `versionCode`** in `app/build.gradle` (1 is used). Bump
+  `versionCode` and `versionName` (e.g. 2 / "1.1") for each Play update.
+- `targetSdk`/`compileSdk` 36 (Play requirement for new apps and updates since 2026-08-31).
+- Signing: upload key `~/keys/physicomimetics-upload.jks` on the owner's machine, alias
+  `upload`, made with Build > Generate Signed App Bundle. Play App Signing is on.
+  Never commit keystores or `keystore.properties` (gitignored; build.gradle reads it if present).
+  Output to upload: `app/release/app-release.aab`.
+- Every screen's root view has `android:fitsSystemWindows="true"` (targeting 35+ forces
+  edge-to-edge; without it tab titles sat under the status bar). Keep it on new screens.
+- Horizontal button rows use `android:baselineAligned="false"` with buttons at
+  `layout_height="match_parent"` so mixed one/two-line buttons are equal height.
+- Store material lives in `play-store/` (listing text, App content answers, icon,
+  feature graphic) and `PRIVACY.md` (the privacy policy URL points at it on `main`).
+- The app has no permissions, no network, no ads or analytics. Adding any of these
+  requires updating the Play Data safety form and `PRIVACY.md` first.
+
+**Delivery workflow now:** changes go on a branch and a GitHub pull request; the owner
+merges on github.com, then in Android Studio does Git > Pull, runs, and rebuilds the
+signed bundle. (The zip packaging in the checklist below was the older workflow.)
 
 ## The 10 simulations, in menu order
 
@@ -121,7 +172,7 @@ history for that module is the reference for *why* each rule exists, not just wh
 4. For any new/changed `Slider`, check `valueFrom`/`valueTo`/`value`/`stepSize` are
    mutually consistent (`(valueTo - valueFrom) / stepSize` is a whole number, and
    `(value - valueFrom) / stepSize` is too) — Material Slider throws at runtime otherwise.
-5. Package as a single `Physicomimetics.zip` from the repo root, excluding `.git/`,
+5. Deliver via a GitHub branch and pull request (current workflow). Older alternative: package as a single `Physicomimetics.zip` from the repo root, excluding `.git/`,
    `app/build/`, `*.iml`, `.idea/`, via `present_files` — unless the person has asked for
    individual changed files instead of a zip (they have, at points, preferred this for
    token efficiency when they already have the project locally).
