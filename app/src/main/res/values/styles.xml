@@ -12,6 +12,10 @@
     <style name="Widget.Fluxo.Button" parent="Widget.MaterialComponents.Button">
         <item name="backgroundTint">@color/fluxo_button_fill</item>
         <item name="android:textColor">@color/fluxo_text_light</item>
+        <!-- Narrower side padding than the Material default (16dp) so labels such as
+             "Move Drones" fit on one line per word in four-button rows. -->
+        <item name="android:paddingStart">6dp</item>
+        <item name="android:paddingEnd">6dp</item>
     </style>
 
     <style name="Widget.Fluxo.Slider" parent="Widget.MaterialComponents.Slider">
