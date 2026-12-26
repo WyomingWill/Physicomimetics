@@ -15,15 +15,17 @@ His machine: Ubuntu, Android Studio, project cloned at
 `~/AndroidStudioProjects/Physicomimetics-play`; Samsung phone and tablet for testing;
 moves files to devices with KDE Connect.
 
-**Status as of 2026-12-04:** Release `1 (1.0)` submitted to the **Closed testing (Alpha)**
-track and **in review**. This answered Google's "inactive developer account" warning
+**Status as of 2026-12-26:** Release `1 (1.0)` on the **Closed testing (Alpha)** track was
+approved and published on 2026-12-04 ("Available to selected testers"; managed publishing
+is off, so approvals go live automatically and no obvious email arrives). As of 2026-12-26
+the owner is sending tester invitations; the 14-day clock starts once 12 have opted in. This answered Google's "inactive developer account" warning
 (deadline was 2027-01-02; the fix was submitting an app for review). Personal accounts
 created after 2023-11-13 must run a closed test with **12+ testers opted in for 14
 continuous days** before applying for production. Tester email list in Play Console:
 "Physicomimetics Tester" (3 addresses so far, needs 12+, aim for ~15).
 
 **Next steps:**
-1. Wait for Google's approval email for the closed test.
+1. (Done 2026-12-04) Closed test approved.
 2. Collect testers' Gmail addresses; add them under Test and release > Testing >
    Closed testing > Manage track > Testers (click the arrow on the list row).
 3. After approval, send testers the opt-in link ("How testers join your test" >
