@@ -42,11 +42,13 @@ continuous days** before applying for production.
    `versionCode` to 2. Planned contents (agreed 2026-12-31), prompted by tester feedback
    that people try the simulations without reading the Info tab, and that touch
    features (tapping the canvas to place goals/agents/obstacles) are undiscoverable:
-   - **Main menu intro:** 2-3 lines under the "Swarm Simulations" title saying the
-     simulations run live, the arena can be touched, sliders work while running, and
-     Info explains each model. (Alternative the owner may prefer: first-launch-only
-     welcome cards with Skip, re-openable from the menu.) Ask the owner for his own
-     wording.
+   - **Welcome / intro (owner chose "option C", both parts):**
+     (a) first-launch-only welcome cards (2-3 swipeable cards: what physicomimetics is,
+     touch the arena to place goals/agents/obstacles, sliders work live, Info tab
+     explains each model), with Skip, shown once (remember in SharedPreferences), and
+     re-openable from an "About / How to use" button on the main menu;
+     (b) a one-line reminder under the "Swarm Simulations" title on the main menu.
+     Ask the owner for his own wording.
    - **Info tabs:** move the how-to-use / touch instructions to the **top** of each
      Info tab, before the explanation of the model.
    - **Canvas hint:** for simulations that use touch, draw a semi-transparent hint
