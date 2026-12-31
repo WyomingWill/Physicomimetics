@@ -55,7 +55,17 @@ continuous days** before applying for production.
      inside the SimulationView (e.g. "Tap to place the goal") that disappears on first
      touch or after a few seconds. No new layout space: the screens are already crowded,
      so the owner rejected a permanent hint line above the buttons.
-   - Also open: some on-screen **font sizes look too large**; get specifics/screenshots.
+   - **Button labels break mid-word** (the "font sizes too large" item): in the
+     five-button rows of `newtonian` and `particle` (Add/Remove/Disable/Formation/Goal,
+     12sp) labels wrap as "REMO/VE", "DISAB/LE", "FORM/ATION" on a 1080px-wide Samsung
+     phone. Screenshot: `play-store/feedback/2026-12-31-split-newtonian-button-wrapping.jpg`.
+     Suggested fix: reduce Material button letterSpacing app-wide in `Widget.Fluxo.Button`
+     (default ~0.089), plus auto-size text (min ~9sp, one line) on five-button rows.
+     Alternatives the owner can choose: split into two rows, or mixed-case labels
+     (changes the look; ask first). Check other screens for the same problem.
+   - **Blank screen on open:** e.g. Split Newtonian opens to an empty black canvas with
+     "Particles: 0" until Setup is pressed. Consider running Setup automatically on open
+     so newcomers see a swarm immediately (ask the owner per simulation).
    Ask the owner which simulations use touch and what each touch does.
    **Later:** an interactive **guided tour** (dimmed screen, highlighted target,
    animated finger, caption; advances when the user performs the step; "?" to replay),
