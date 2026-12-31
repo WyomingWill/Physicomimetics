@@ -7,6 +7,7 @@ import androidx.lifecycle.lifecycleScope
 import com.google.android.material.slider.Slider
 import com.google.android.material.tabs.TabLayout
 import com.example.combinedsimulations.R
+import com.example.combinedsimulations.ui.ButtonRows
 import kotlinx.coroutines.*
 
 class UniformCoverageActivity : AppCompatActivity() {
@@ -34,6 +35,7 @@ class UniformCoverageActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_uniform_coverage)
+        ButtonRows.fitAll(findViewById(android.R.id.content))
 
         simulationView = findViewById(R.id.simulationView)
         histogramView = findViewById(R.id.histogramView)

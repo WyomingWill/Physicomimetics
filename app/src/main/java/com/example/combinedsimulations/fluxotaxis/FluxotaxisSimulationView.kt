@@ -6,6 +6,7 @@ import android.graphics.Color
 import android.graphics.Paint
 import android.util.AttributeSet
 import android.view.View
+import com.example.combinedsimulations.ui.StatsOverlay
 import com.example.combinedsimulations.fluxotaxis.sim.MAP_SYM_BLOCKED
 import com.example.combinedsimulations.fluxotaxis.sim.Scenario
 import com.example.combinedsimulations.fluxotaxis.sim.SimulationEngine
@@ -69,7 +70,8 @@ class FluxotaxisSimulationView @JvmOverloads constructor(
     private val agentPaint = Paint().apply { color = Color.rgb(0xFF, 0x00, 0xE5); style = Paint.Style.FILL; isAntiAlias = true }
     private val vectorPaint = Paint().apply { color = Color.rgb(0x4F, 0xA9, 0x7C); style = Paint.Style.STROKE; strokeWidth = 2f; isAntiAlias = true }
     private val plumeCellPaint = Paint().apply { style = Paint.Style.FILL }
-    private val statusPaint = Paint().apply { color = Color.WHITE; textSize = 28f; isAntiAlias = true }
+    private val statusPaint = Paint().apply { color = Color.WHITE; textSize = StatsOverlay.textSizePx(context); isAntiAlias = true }
+    private val stats = StatsOverlay(context)
 
     /** Port of build_colors()'s default palette + plot_scalar()'s normalization from the
      *  original CFD_VISgl.c: blue -> cyan -> green -> yellow -> red, 5-segment linear. */
@@ -107,7 +109,7 @@ class FluxotaxisSimulationView @JvmOverloads constructor(
 
         if (sim == null || map == null) {
             canvas.drawColor(Color.rgb(0x05, 0x07, 0x0A))
-            canvas.drawText(sim?.statusMessage ?: "Loading...", 24f, 48f, statusPaint)
+            canvas.drawText(sim?.statusMessage ?: "Loading...", statusPaint.textSize, statusPaint.textSize * 2f, statusPaint)
             return
         }
 
@@ -153,7 +155,7 @@ class FluxotaxisSimulationView @JvmOverloads constructor(
             val agentWord = if (castingCount == 1) "agent" else "agents"
             "  |  $castingCount $agentWord currently casting"
         } else ""
-        canvas.drawText(sim.statusMessage + castingNote, 24f, height - 24f, statusPaint)
+        stats.draw(canvas, width, height, sim.statusMessage + castingNote)
     }
 
     private fun drawObstacles(canvas: Canvas, map: WorldMap, dim: Int) {

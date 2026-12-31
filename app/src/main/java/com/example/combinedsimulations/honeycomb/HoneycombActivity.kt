@@ -5,6 +5,7 @@ import android.view.View
 import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.lifecycleScope
 import com.example.combinedsimulations.R
+import com.example.combinedsimulations.ui.ButtonRows
 import com.google.android.material.slider.Slider
 import com.google.android.material.tabs.TabLayout
 import kotlinx.coroutines.*
@@ -37,6 +38,7 @@ class HoneycombActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_honeycomb)
+        ButtonRows.fitAll(findViewById(android.R.id.content))
 
         simulationView = findViewById(R.id.simulationView)
         simulation = HoneycombSimulation()

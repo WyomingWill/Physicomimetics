@@ -4,6 +4,7 @@ import android.content.Context
 import android.graphics.*
 import android.util.AttributeSet
 import android.view.View
+import com.example.combinedsimulations.ui.StatsOverlay
 
 class VelocityHistogramView @JvmOverloads constructor(
     context: Context,
@@ -16,7 +17,7 @@ class VelocityHistogramView @JvmOverloads constructor(
     private val barPaint = Paint().apply { color = Color.BLACK; style = Paint.Style.FILL }
     private val backgroundPaint = Paint().apply { color = Color.WHITE; style = Paint.Style.FILL }
     private val axisPaint = Paint().apply { color = Color.GRAY; style = Paint.Style.STROKE; strokeWidth = 1f }
-    private val textPaint = Paint().apply { color = Color.BLACK; textSize = 22f; isAntiAlias = true }
+    private val textPaint = Paint().apply { color = Color.BLACK; textSize = StatsOverlay.textSizePx(context); isAntiAlias = true }
 
     fun setSimulation(sim: KineticTheorySimulation) {
         simulation = sim
@@ -28,7 +29,7 @@ class VelocityHistogramView @JvmOverloads constructor(
 
         val sim = simulation ?: return
         if (sim.getSampleCount() == 0) {
-            canvas.drawText("Run simulation to see histogram", 20f, height / 2f, textPaint)
+            canvas.drawText("Run simulation to see histogram", textPaint.textSize, height / 2f, textPaint)
             return
         }
 
@@ -48,6 +49,6 @@ class VelocityHistogramView @JvmOverloads constructor(
             canvas.drawRect(x + 2, top, x + barWidth - 2, bottom, barPaint)
         }
 
-        canvas.drawText("Distribution of Velocities", 10f, 22f, textPaint)
+        canvas.drawText("Distribution of Velocities", textPaint.textSize * 0.5f, textPaint.textSize * 1.2f, textPaint)
     }
 }

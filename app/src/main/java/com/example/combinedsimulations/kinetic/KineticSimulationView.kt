@@ -4,6 +4,7 @@ import android.content.Context
 import android.graphics.*
 import android.util.AttributeSet
 import android.view.View
+import com.example.combinedsimulations.ui.StatsOverlay
 import kotlin.math.atan2
 
 class KineticSimulationView @JvmOverloads constructor(
@@ -33,10 +34,7 @@ class KineticSimulationView @JvmOverloads constructor(
     private val redPaint = Paint().apply { color = Color.RED; style = Paint.Style.FILL }
     private val yellowPaint = Paint().apply { color = Color.YELLOW; style = Paint.Style.FILL }
     private val boundaryPaint = Paint().apply { color = Color.GRAY; style = Paint.Style.STROKE; strokeWidth = 2f }
-    private val textPaint = Paint().apply { color = Color.WHITE; textSize = 24f; isAntiAlias = true }
-
-    private val textBgPaint = Paint().apply { color = Color.BLACK; style = Paint.Style.FILL }
-    private val textBounds = Rect()
+    private val stats = StatsOverlay(context)
 
     private var scaleX = 1f
     private var scaleY = 1f
@@ -91,14 +89,11 @@ class KineticSimulationView @JvmOverloads constructor(
             canvas.restore()
         }
 
-        drawText(canvas, "Particles: " + sim.getAgents().size, 10f, 26f)
-        drawText(canvas, String.format("Slope: %.5f", sim.slope), 10f, 52f)
-        drawText(canvas, String.format("Correlation: %.5f", sim.correlation), 10f, 78f)
-    }
-
-    private fun drawText(canvas: Canvas, text: String, x: Float, y: Float) {
-        textPaint.getTextBounds(text, 0, text.length, textBounds)
-        canvas.drawRect(x - 2, y - textBounds.height() - 2f, x + textBounds.width() + 2f, y + 2f, textBgPaint)
-        canvas.drawText(text, x, y, textPaint)
+        stats.draw(
+            canvas, width, height,
+            "Particles: " + sim.getAgents().size,
+            String.format("Slope: %.5f", sim.slope),
+            String.format("Correlation: %.5f", sim.correlation)
+        )
     }
 }

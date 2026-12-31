@@ -38,8 +38,9 @@ continuous days** before applying for production.
 
 **Next steps:**
 1. Reach 12+ testers (aim for 14-15); note the date the 12th joins (+14 days).
-2. Ship one small update during the 14 days (shows active maintenance). Bump
-   `versionCode` to 2. Planned contents (agreed 2026-12-31), prompted by tester feedback
+2. Ship one small update during the 14 days (shows active maintenance).
+   `versionCode` 2 / `versionName` "1.1" are already set in `app/build.gradle` (done in
+   the display-fixes PR); do not bump again until 1.1 has been uploaded. Planned contents (agreed 2026-12-31), prompted by tester feedback
    that people try the simulations without reading the Info tab, and that touch
    features (tapping the canvas to place goals/agents/obstacles) are undiscoverable:
    - **Welcome / intro (owner chose "option C", both parts):**
@@ -55,33 +56,17 @@ continuous days** before applying for production.
      inside the SimulationView (e.g. "Tap to place the goal") that disappears on first
      touch or after a few seconds. No new layout space: the screens are already crowded,
      so the owner rejected a permanent hint line above the buttons.
-   - **Button labels break mid-word** (the "font sizes too large" item): in the
-     five-button rows of `newtonian` and `particle` (Add/Remove/Disable/Formation/Goal,
-     12sp) labels wrap as "REMO/VE", "DISAB/LE", "FORM/ATION" on a 1080px-wide Samsung
-     phone. Screenshot: `play-store/feedback/2026-12-31-split-newtonian-button-wrapping.jpg`.
-     Suggested fix: reduce Material button letterSpacing app-wide in `Widget.Fluxo.Button`
-     (default ~0.089), plus auto-size text (min ~9sp, one line) on five-button rows.
-     Alternatives the owner can choose: split into two rows, or mixed-case labels
-     (changes the look; ask first). Check other screens for the same problem.
-   - **Stats overlay text too large and inconsistent** (owner, Samsung tablet): every
-     SimulationView sets `textPaint.textSize` in raw pixels (22f-30f, differing per
-     module), so on the tablet the stats block covers the swarm (the goal dot sat under
-     "G Phase Transition"). Plan: one shared overlay helper used by all 10 views; size
-     in sp converted with display density (~11-12sp), identical everywhere; laid out as
-     one or two horizontal lines along the **bottom** of the canvas on a translucent dark
-     band (e.g. "Particles 50 · Disabled 0 · Obstacles 0 · Goal off · Square off ·
-     G-transition 259.8"); optionally tap to hide/show. Keep fluxotaxis's existing
-     bottom status line consistent with it.
-   - **Canvas does not use the width:** `newtonian`, `particle`, `perfect`, `chain`,
-     `honeycomb` use `layout_height="260dp"`; with the square world and
-     `scale = min(w/worldW, h/worldH)` the swarm sits in a narrow centre band with black
-     margins on wide screens (tablet landscape). The other five already use 0dp with
-     weight/constraints. Plan: taller canvas on phones (e.g. ConstraintLayout
-     dimensionRatio near the world's aspect instead of a fixed 260dp); side-by-side
-     layout (canvas left, controls right) for tablets/landscape via `layout-sw600dp` /
-     `layout-land` resources, keeping phone portrait as is. Stretching the world to the
-     screen aspect changes the physics boundaries: only if the owner asks.
-     Screenshots: `play-store/feedback/2026-12-31-tablet-*.jpg`.
+   - **Display fixes: DONE in code (PR `v1.1-display-fixes`, 2026-12-31), awaiting the
+     owner's test on phone and tablet.** Tester/owner feedback was: five-button labels
+     broke mid-word ("REMO/VE"), the stats text was huge on the tablet and covered the
+     swarm, and the canvas sat in a narrow band with black margins. Screenshots of the
+     "before" state: `play-store/feedback/2026-12-31-*.jpg`. What was built is described
+     under "App-wide conventions" below (`ui/ButtonRows`, `ui/StatsOverlay`,
+     `ui/SimulationPaneLayout`). Not built, offer if asked: tap to hide/show the stats
+     band; side-by-side landscape layout for the other five simulations (`coverage`,
+     `kinetic`, `dinos`, `apo`, `fluxotaxis` still stack canvas above controls);
+     mixed-case button labels; stretching the world to the screen aspect (changes the
+     physics boundaries: only if the owner asks).
    - **Blank screen on open:** e.g. Split Newtonian opens to an empty black canvas with
      "Particles: 0" until Setup is pressed. Consider running Setup automatically on open
      so newcomers see a swarm immediately (ask the owner per simulation).
@@ -159,7 +144,35 @@ the app-wide conventions below from the start.
 - **"Ticks per Update" slider**, range 1–50, default 1, on every module with a continuous run loop (`apo`, `dinos`, `chain`, `honeycomb`, `fluxotaxis`). Pattern: `repeat(ticksPerUpdate) { simulation.update() }` then `invalidate()`, fixed `delay(16)` — not a variable delay based on desired steps/sec.
 - **"Obstacle Size"**, never "Obstacle Force", in any user-facing label (internal field/variable names can stay whatever they were).
 - **No red "current center of mass" dot.** `perfect/` is the one exception — its red dots are a historical *trail*, a different feature, deliberately kept and even made denser (10x, then the density-tuning constant) earlier in this project's history.
-- **Rendering scale bug — check this on every new `SimulationView`:** if the view has `layout_width="match_parent"` but a *fixed* `layout_height` (typically `260dp`), computing `scale` from width alone (`scaleX = w / worldWidth; scaleY = scaleX`) makes content far taller than the view can show on wide devices. Android clips silently, so the visible slice reads as "stretched horizontally" even though nothing was actually stretched. Fix: `scale = min(w / worldWidth, h / worldHeight)`. This bug was found and fixed in `newtonian`, `particle`, `perfect`, `chain`, `honeycomb` — check any new module against it too. `kinetic/` deliberately does something different (a wide Couette-flow corridor, walls hardcoded to span full canvas width) — don't "fix" that one without understanding it first.
+- **Shared display helpers live in `ui/` (added for version 1.1). Use them in any new module:**
+  - `ui/StatsOverlay`: the only way to draw statistics text on a canvas. Text is 12sp
+    (never raw pixels: 30px was tiny on the phone and huge on the low-density tablet),
+    drawn as "Label: value" items separated by a middle dot on a translucent band along
+    the **bottom** of the view, wrapping to extra lines as needed. Call
+    `stats.draw(canvas, width, height, "Particles: 50", ...)` last in `onDraw`. Booleans
+    are shown with `onOff()`. Any other canvas text (histogram titles, the plume
+    "Loading..." line) uses `StatsOverlay.textSizePx(context)` and positions derived
+    from the text size.
+  - `ui/ButtonRows.fitAll(findViewById(android.R.id.content))`: called right after
+    `setContentView` in every simulation Activity. After layout it measures each label
+    with the device's real font and shrinks the text of a whole button row (not below
+    9sp) only if a word would not fit, so labels never break mid-word whatever the
+    screen width, system font or font-size setting (the owner's Samsung phone renders
+    labels wider than stock Roboto). Rows of **five or more** buttons use
+    `layout_width="wrap_content"` + `layout_weight="1"` + `android:minWidth="0dp"` on
+    each button (width follows label length); rows of up to four keep `0dp` + weight.
+    `Widget.Fluxo.Button` also sets `letterSpacing` 0.03.
+  - `ui/SimulationPaneLayout`: replaces the plain LinearLayout `interfaceContainer` in
+    `newtonian`, `particle`, `perfect`, `chain`, `honeycomb` (first child = canvas, last
+    child = controls ScrollView). It sizes the canvas from the world's aspect ratio
+    (`worldAspect`, set by the Activity when the world is not square: 700x400 in
+    `newtonian`/`particle`) and the real available space: upright = canvas on top, full
+    width, just tall enough for the world, at most half the height; wide (landscape,
+    at least 560dp wide) = canvas left at full height, controls right. One layout file
+    covers every device; do **not** add `layout-land`/`layout-sw600dp` copies. The
+    `layout_height="260dp"` still in those XML files is only a fallback that the
+    container overrides. Only the on-screen size changes, never the simulated world.
+- **Rendering scale bug — check this on every new `SimulationView`:** if the view is wider than the world's shape (it used to have a fixed `260dp` height), computing `scale` from width alone (`scaleX = w / worldWidth; scaleY = scaleX`) makes content far taller than the view can show on wide devices. Android clips silently, so the visible slice reads as "stretched horizontally" even though nothing was actually stretched. Fix: `scale = min(w / worldWidth, h / worldHeight)`. This bug was found and fixed in `newtonian`, `particle`, `perfect`, `chain`, `honeycomb` — check any new module against it too. `kinetic/` deliberately does something different (a wide Couette-flow corridor, walls hardcoded to span full canvas width) — don't "fix" that one without understanding it first.
 - **XML comments must never contain `--`.** This has caused parse failures multiple times in this project. Always run a full XML parse (`xml.etree.ElementTree`) over every touched `.xml` file, not just a `grep`-based heuristic, as the last step before delivering.
 - Theme styling (teal buttons, cyan sliders) is applied **once**, app-wide, via `AppTheme`. Don't add per-widget `android:backgroundTint`/`app:thumbColor`/etc. overrides on new sliders/buttons — the theme already supplies them; duplicating is dead weight.
 
