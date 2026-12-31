@@ -38,9 +38,29 @@ continuous days** before applying for production.
 
 **Next steps:**
 1. Reach 12+ testers (aim for 14-15); note the date the 12th joins (+14 days).
-2. Ship one small update during the 14 days (shows active maintenance). Open item from
-   the owner: some on-screen **font sizes look too large**; get specifics/screenshots.
-   Bump `versionCode` to 2.
+2. Ship one small update during the 14 days (shows active maintenance). Bump
+   `versionCode` to 2. Planned contents (agreed 2026-12-31), prompted by tester feedback
+   that people try the simulations without reading the Info tab, and that touch
+   features (tapping the canvas to place goals/agents/obstacles) are undiscoverable:
+   - **Welcome / intro (owner chose "option C", both parts):**
+     (a) first-launch-only welcome cards (2-3 swipeable cards: what physicomimetics is,
+     touch the arena to place goals/agents/obstacles, sliders work live, Info tab
+     explains each model), with Skip, shown once (remember in SharedPreferences), and
+     re-openable from an "About / How to use" button on the main menu;
+     (b) a one-line reminder under the "Swarm Simulations" title on the main menu.
+     Ask the owner for his own wording.
+   - **Info tabs:** move the how-to-use / touch instructions to the **top** of each
+     Info tab, before the explanation of the model.
+   - **Canvas hint:** for simulations that use touch, draw a semi-transparent hint
+     inside the SimulationView (e.g. "Tap to place the goal") that disappears on first
+     touch or after a few seconds. No new layout space: the screens are already crowded,
+     so the owner rejected a permanent hint line above the buttons.
+   - Also open: some on-screen **font sizes look too large**; get specifics/screenshots.
+   Ask the owner which simulations use touch and what each touch does.
+   **Later:** an interactive **guided tour** (dimmed screen, highlighted target,
+   animated finger, caption; advances when the user performs the step; "?" to replay),
+   piloted on one touch-heavy simulation first, then rolled out. The owner decided
+   against demo videos.
 3. Collect tester feedback (Google Group thread, Play Console Testing feedback, email)
    and what was changed because of it, for the production application.
 4. After the Dashboard shows the requirement met, apply for production; help draft
