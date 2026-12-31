@@ -63,6 +63,25 @@ continuous days** before applying for production.
      (default ~0.089), plus auto-size text (min ~9sp, one line) on five-button rows.
      Alternatives the owner can choose: split into two rows, or mixed-case labels
      (changes the look; ask first). Check other screens for the same problem.
+   - **Stats overlay text too large and inconsistent** (owner, Samsung tablet): every
+     SimulationView sets `textPaint.textSize` in raw pixels (22f-30f, differing per
+     module), so on the tablet the stats block covers the swarm (the goal dot sat under
+     "G Phase Transition"). Plan: one shared overlay helper used by all 10 views; size
+     in sp converted with display density (~11-12sp), identical everywhere; laid out as
+     one or two horizontal lines along the **bottom** of the canvas on a translucent dark
+     band (e.g. "Particles 50 · Disabled 0 · Obstacles 0 · Goal off · Square off ·
+     G-transition 259.8"); optionally tap to hide/show. Keep fluxotaxis's existing
+     bottom status line consistent with it.
+   - **Canvas does not use the width:** `newtonian`, `particle`, `perfect`, `chain`,
+     `honeycomb` use `layout_height="260dp"`; with the square world and
+     `scale = min(w/worldW, h/worldH)` the swarm sits in a narrow centre band with black
+     margins on wide screens (tablet landscape). The other five already use 0dp with
+     weight/constraints. Plan: taller canvas on phones (e.g. ConstraintLayout
+     dimensionRatio near the world's aspect instead of a fixed 260dp); side-by-side
+     layout (canvas left, controls right) for tablets/landscape via `layout-sw600dp` /
+     `layout-land` resources, keeping phone portrait as is. Stretching the world to the
+     screen aspect changes the physics boundaries: only if the owner asks.
+     Screenshots: `play-store/feedback/2026-12-31-tablet-*.jpg`.
    - **Blank screen on open:** e.g. Split Newtonian opens to an empty black canvas with
      "Particles: 0" until Setup is pressed. Consider running Setup automatically on open
      so newcomers see a swarm immediately (ask the owner per simulation).
