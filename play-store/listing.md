@@ -60,7 +60,8 @@ https://github.com/WyomingWill/Physicomimetics/blob/main/PRIVACY.md
 
 - icon-512.png: App icon (512 x 512)
 - feature-graphic.png: Feature graphic (1024 x 500)
-- Phone screenshots: take 2 to 8 on your phone or the emulator (see the walkthrough)
+- screenshots/: phone screenshots taken 2026-12-04 on a Samsung phone (1080 x 2340),
+  after the status-bar fix. These are the ones uploaded to the store listing.
 
 ## App content answers (Policy > App content)
 
