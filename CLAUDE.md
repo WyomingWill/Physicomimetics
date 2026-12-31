@@ -15,27 +15,39 @@ His machine: Ubuntu, Android Studio, project cloned at
 `~/AndroidStudioProjects/Physicomimetics-play`; Samsung phone and tablet for testing;
 moves files to devices with KDE Connect.
 
-**Status as of 2026-12-26:** Release `1 (1.0)` on the **Closed testing (Alpha)** track was
+**Status as of 2026-12-31:** Release `1 (1.0)` on the **Closed testing (Alpha)** track was
 approved and published on 2026-12-04 ("Available to selected testers"; managed publishing
-is off, so approvals go live automatically and no obvious email arrives). As of 2026-12-26
-the owner is sending tester invitations; the 14-day clock starts once 12 have opted in. This answered Google's "inactive developer account" warning
-(deadline was 2027-01-02; the fix was submitting an app for review). Personal accounts
-created after 2023-11-13 must run a closed test with **12+ testers opted in for 14
-continuous days** before applying for production. Tester email list in Play Console:
-"Physicomimetics Tester" (3 addresses so far, needs 12+, aim for ~15).
+is off, so approved changes go live automatically, often without an obvious email; check
+the bell notifications or "Last published on" in Publishing overview). This answered
+Google's "inactive developer account" warning (deadline was 2027-01-02).
+Personal accounts created after 2023-11-13 need **12+ testers each opted in for 14
+continuous days** before applying for production.
+
+- Testers: the track uses the Google Group `physicomimetics-testers@googlegroups.com`
+  (owner williammspears@gmail.com; anyone can join; members can post, new members'
+  first posts are moderated; replies go to the group). 8 members as of 2026-12-30.
+  Play Console allows email lists OR Google Groups, not both.
+- Countries: all countries plus "Rest of world" (a Philippines tester got "Not found"
+  until this was changed). Tester/country changes must be sent for review in
+  Publishing overview.
+- Recruiting: LinkedIn post, Reddit r/AndroidAppTesters and r/GooglePlayClosedTest
+  (tester swaps; the owner installs swap apps in a separate Android user on his
+  Samsung tablet). He declined paid tester offers.
+- Owner-facing step-by-step guide: `PUBLISHING-GUIDE.md`. Keep it current when the
+  process changes.
 
 **Next steps:**
-1. (Done 2026-12-04) Closed test approved.
-2. Collect testers' Gmail addresses; add them under Test and release > Testing >
-   Closed testing > Manage track > Testers (click the arrow on the list row).
-3. After approval, send testers the opt-in link ("How testers join your test" >
-   Copy link) with a note to stay opted in for 14 days. Offer to draft the message.
-4. Ship one small update during the 14 days (shows active maintenance). Open item from
+1. Reach 12+ testers (aim for 14-15); note the date the 12th joins (+14 days).
+2. Ship one small update during the 14 days (shows active maintenance). Open item from
    the owner: some on-screen **font sizes look too large**; get specifics/screenshots.
-5. After 14 days with 12+ testers, apply for production from the Dashboard (Google asks
-   questions about the test; answer concretely).
-6. Later, optional: Android Gradle Plugin upgrade (owner declined the 9.x prompt for now),
+   Bump `versionCode` to 2.
+3. Collect tester feedback (Google Group thread, Play Console Testing feedback, email)
+   and what was changed because of it, for the production application.
+4. After the Dashboard shows the requirement met, apply for production; help draft
+   concrete answers about the test.
+5. Later, optional: Android Gradle Plugin upgrade (owner declined the 9.x prompt for now),
    R8 shrinking (`minifyEnabled`), deleting the unrelated old draft app "AP_LJ".
+   Yearly: check Play's target API requirement (raised each August).
 
 **Release rules:**
 - `applicationId` is permanent on Play. Do not change it. The Kotlin `namespace` can stay.
