@@ -75,6 +75,9 @@ continuous days** before applying for production.
      seven simulations that have one (see "App-wide conventions"). Known consequences
      the owner accepted: no slow motion in `coverage`/`kinetic` any more, and
      `coverage` starts about twice as fast (its old default pause was 33 ms).
+   - **PR `v1.1-apo-noise` (2027-01-01):** in `apo` the Noise slider is second (the
+     owner: "it is really the point of the algorithm"; keep it there) and Speed moved
+     from second to last, like everywhere else.
    - **Main menu rotates: DONE in the same PR.** `MainMenuActivity` was
      `sensorPortrait`; the owner wants the menu to keep the orientation the device is
      held in when leaving a simulation, so it is now `fullSensor` like every other screen.

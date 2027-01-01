@@ -24,7 +24,9 @@ class ApoActivity : AppCompatActivity() {
 
         Touch anywhere on the landscape to move the optimum to that location.
 
-        Noise controls how unreliable each fitness reading is; Zoom In reveals finer structure in the landscape (Reset Zoom returns to normal).
+        Noise controls how unreliable each fitness reading is. Raise it to see how well the swarm still finds the optimum.
+
+        Zoom In reveals finer structure in the landscape (Reset Zoom returns to normal).
 
         Speed runs several simulation steps per screen update, so everything happens faster; it does not change the physics.
 
