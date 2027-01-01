@@ -44,6 +44,11 @@ class ChainSimulationView @JvmOverloads constructor(
         }
     }
 
+    /** Called by the Activity when Setup is pressed: show the "tap here" hint. */
+    fun showTouchHint() {
+        touchHint.show()
+    }
+
     /** Any touch on the canvas removes the "tap here" hint. Runs before the Activity's
      *  own touch listener and does not interfere with it. */
     override fun dispatchTouchEvent(event: MotionEvent): Boolean {
@@ -106,6 +111,6 @@ class ChainSimulationView @JvmOverloads constructor(
             "Obstacles: " + sim.getObstacles().size,
             String.format("Max Distance: %.1f", sim.maxDistance)
         )
-        touchHint.draw(canvas, "Tap here to place an obstacle")
+        touchHint.draw(canvas, "Tap near the particles to place obstacles")
     }
 }

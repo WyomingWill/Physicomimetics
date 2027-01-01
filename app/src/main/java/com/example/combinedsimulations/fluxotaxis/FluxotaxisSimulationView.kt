@@ -7,7 +7,6 @@ import android.graphics.Paint
 import android.util.AttributeSet
 import android.view.View
 import com.example.combinedsimulations.ui.StatsOverlay
-import com.example.combinedsimulations.ui.TouchHint
 import com.example.combinedsimulations.fluxotaxis.sim.MAP_SYM_BLOCKED
 import com.example.combinedsimulations.fluxotaxis.sim.Scenario
 import com.example.combinedsimulations.fluxotaxis.sim.SimulationEngine
@@ -73,7 +72,6 @@ class FluxotaxisSimulationView @JvmOverloads constructor(
     private val plumeCellPaint = Paint().apply { style = Paint.Style.FILL }
     private val statusPaint = Paint().apply { color = Color.WHITE; textSize = StatsOverlay.textSizePx(context); isAntiAlias = true }
     private val stats = StatsOverlay(context)
-    private val touchHint = TouchHint(this)
 
     /** Port of build_colors()'s default palette + plot_scalar()'s normalization from the
      *  original CFD_VISgl.c: blue -> cyan -> green -> yellow -> red, 5-segment linear. */
@@ -158,15 +156,6 @@ class FluxotaxisSimulationView @JvmOverloads constructor(
             "  |  $castingCount $agentWord currently casting"
         } else ""
         stats.draw(canvas, width, height, sim.statusMessage + castingNote)
-
-        // Placing the source and the swarm is required before anything happens here,
-        // so this prompt stays until each tap has been made (it does not time out).
-        val prompt = when (sim.placementMode) {
-            FluxotaxisSimulation.PlacementMode.SOURCE -> "Tap the map to place the chemical source"
-            FluxotaxisSimulation.PlacementMode.SWARM -> "Now tap where the swarm should start"
-            FluxotaxisSimulation.PlacementMode.DONE -> ""
-        }
-        touchHint.draw(canvas, prompt, stayUntilCleared = true)
     }
 
     private fun drawObstacles(canvas: Canvas, map: WorldMap, dim: Int) {

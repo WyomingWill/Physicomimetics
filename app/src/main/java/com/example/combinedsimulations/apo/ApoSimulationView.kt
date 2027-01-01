@@ -48,6 +48,11 @@ class ApoSimulationView @JvmOverloads constructor(
         return x to y
     }
 
+    /** Called by the Activity when Setup is pressed: show the "tap here" hint. */
+    fun showTouchHint() {
+        touchHint.show()
+    }
+
     /** Any touch on the canvas removes the "tap here" hint. Runs before the Activity's
      *  own touch listener and does not interfere with it. */
     override fun dispatchTouchEvent(event: MotionEvent): Boolean {
@@ -108,7 +113,7 @@ class ApoSimulationView @JvmOverloads constructor(
             "Zoom: " + sim.zoom,
             String.format("Distance to Optimum: %.3f", sim.apomin)
         )
-        touchHint.draw(canvas, "Tap here to move the optimum")
+        touchHint.draw(canvas, "Tap anywhere to move the optimum")
     }
 
     private fun updateFitnessBitmap(sim: ApoSimulation) {

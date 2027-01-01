@@ -17,13 +17,13 @@ import android.view.View
  * centred near the top (the statistics band is along the bottom). It takes no layout
  * space.
  *
- * Two ways to use it, from the end of a view's onDraw:
- *  - hint.draw(canvas, "Tap here to ...")
- *      Shown for a few seconds from the first time it is drawn, then fades out. Call
- *      hint.dismiss() on the first touch to remove it at once.
- *  - hint.draw(canvas, text, stayUntilCleared = true)
- *      Shown for as long as the view keeps asking for it; pass "" when the prompt no
- *      longer applies. Used where the touch is a required step, not an optional extra.
+ * How to use it:
+ *  - the view calls hint.draw(canvas, "Tap to ...") at the end of onDraw;
+ *  - nothing is drawn until hint.show() is called. The Activity calls it (through the
+ *    view's showTouchHint()) when Setup is pressed, because that is the moment a tap
+ *    becomes useful: Setup wipes anything placed before it;
+ *  - the hint then stays for a few seconds and fades out, or disappears at once when
+ *    hint.dismiss() is called on the user's first touch. Each Setup shows it again.
  */
 class TouchHint(private val view: View) {
 
@@ -46,7 +46,14 @@ class TouchHint(private val view: View) {
     private val lines = ArrayList<String>()
 
     private var firstShownAt = 0L
-    private var dismissed = false
+    private var dismissed = true
+
+    /** Start showing the hint (again). */
+    fun show() {
+        dismissed = false
+        firstShownAt = 0L
+        view.invalidate()
+    }
 
     /** Remove a timed hint immediately (call on the user's first touch). */
     fun dismiss() {
@@ -56,45 +63,41 @@ class TouchHint(private val view: View) {
         }
     }
 
-    fun draw(canvas: Canvas, text: String, stayUntilCleared: Boolean = false) {
-        if (text.isEmpty() || view.width <= 0) return
+    fun draw(canvas: Canvas, text: String) {
+        if (dismissed || text.isEmpty() || view.width <= 0) return
 
         var strength = 1f
-        if (!stayUntilCleared) {
-            if (dismissed) return
-            val now = SystemClock.uptimeMillis()
-            if (firstShownAt == 0L) {
-                firstShownAt = now
-                // The canvas may not be redrawing (simulation not started), so ask for
-                // one redraw when the visible time is up, to begin the fade.
-                view.postInvalidateDelayed(VISIBLE_MS + 30)
-            }
-            val age = now - firstShownAt
-            if (age >= VISIBLE_MS + FADE_MS) {
-                dismissed = true
-                return
-            }
-            if (age > VISIBLE_MS) {
-                strength = 1f - (age - VISIBLE_MS).toFloat() / FADE_MS
-                view.postInvalidateOnAnimation()
-            }
+        val now = SystemClock.uptimeMillis()
+        if (firstShownAt == 0L) {
+            firstShownAt = now
+            // The canvas may not be redrawing (simulation not started), so ask for
+            // one redraw when the visible time is up, to begin the fade.
+            view.postInvalidateDelayed(VISIBLE_MS + 30)
+        }
+        val age = now - firstShownAt
+        if (age >= VISIBLE_MS + FADE_MS) {
+            dismissed = true
+            return
+        }
+        if (age > VISIBLE_MS) {
+            strength = 1f - (age - VISIBLE_MS).toFloat() / FADE_MS
+            view.postInvalidateOnAnimation()
         }
 
-        // Break the text onto two lines if it is wider than the canvas allows.
+        // Wrap the text onto as many lines as the canvas width needs.
         val maxWidth = view.width - dp(40f)
         lines.clear()
-        if (textPaint.measureText(text) <= maxWidth || !text.contains(' ')) {
-            lines.add(text)
-        } else {
-            var best = -1
-            var i = text.indexOf(' ')
-            while (i >= 0) {
-                if (best < 0 || kotlin.math.abs(i - text.length / 2) < kotlin.math.abs(best - text.length / 2)) best = i
-                i = text.indexOf(' ', i + 1)
+        var line = ""
+        for (word in text.split(' ')) {
+            val next = if (line.isEmpty()) word else "$line $word"
+            if (line.isNotEmpty() && textPaint.measureText(next) > maxWidth) {
+                lines.add(line)
+                line = word
+            } else {
+                line = next
             }
-            lines.add(text.substring(0, best))
-            lines.add(text.substring(best + 1))
         }
+        if (line.isNotEmpty()) lines.add(line)
 
         var widest = 0f
         for (line in lines) {

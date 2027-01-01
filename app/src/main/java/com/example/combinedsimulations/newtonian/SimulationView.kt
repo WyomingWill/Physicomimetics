@@ -44,6 +44,11 @@ class SimulationView @JvmOverloads constructor(
         }
     }
 
+    /** Called by the Activity when Setup is pressed: show the "tap here" hint. */
+    fun showTouchHint() {
+        touchHint.show()
+    }
+
     /** Any touch on the canvas removes the "tap here" hint. Runs before the Activity's
      *  own touch listener and does not interfere with it. */
     override fun dispatchTouchEvent(event: MotionEvent): Boolean {
@@ -105,6 +110,13 @@ class SimulationView @JvmOverloads constructor(
             String.format("G Phase Transition: %.2f", sim.getPhaseTransitionG()),
             String.format("Abandon Goal Force: %.2f", sim.getAbandonGoalForce())
         )
-        touchHint.draw(canvas, "Tap here to place an obstacle")
+        // After Setup the blue goal is on the left and the particles on the right.
+        // Obstacles only matter once the goal is pulling the formation across, so the
+        // hint also says to press Goal, unless it is already on.
+        touchHint.draw(
+            canvas,
+            if (sim.isGoalEnabled) "Tap between the blue goal and the particles to place obstacles"
+            else "Tap between the blue goal and the particles to place obstacles, then press Goal"
+        )
     }
 }
