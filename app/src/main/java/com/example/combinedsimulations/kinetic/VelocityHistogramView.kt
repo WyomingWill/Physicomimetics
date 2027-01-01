@@ -14,10 +14,11 @@ class VelocityHistogramView @JvmOverloads constructor(
 
     private var simulation: KineticTheorySimulation? = null
 
-    private val barPaint = Paint().apply { color = Color.BLACK; style = Paint.Style.FILL }
-    private val backgroundPaint = Paint().apply { color = Color.WHITE; style = Paint.Style.FILL }
+    // Dark theme, like the rest of the app: white bars and text on black.
+    private val barPaint = Paint().apply { color = Color.WHITE; style = Paint.Style.FILL }
+    private val backgroundPaint = Paint().apply { color = Color.BLACK; style = Paint.Style.FILL }
     private val axisPaint = Paint().apply { color = Color.GRAY; style = Paint.Style.STROKE; strokeWidth = 1f }
-    private val textPaint = Paint().apply { color = Color.BLACK; textSize = StatsOverlay.textSizePx(context); isAntiAlias = true }
+    private val textPaint = Paint().apply { color = Color.WHITE; textSize = StatsOverlay.textSizePx(context); isAntiAlias = true }
 
     fun setSimulation(sim: KineticTheorySimulation) {
         simulation = sim

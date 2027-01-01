@@ -20,7 +20,28 @@
             android:textColor="#FFFFFF"
             android:textSize="28sp"
             android:textStyle="bold"
-            android:layout_marginBottom="40dp" />
+            android:layout_marginBottom="12dp" />
+
+        <!-- One-line reminder for newcomers; wording is in res/values/strings.xml. -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/menu_reminder"
+            android:textColor="#BDBDBD"
+            android:textSize="14sp"
+            android:gravity="center" />
+
+        <!-- Reopens the welcome cards. A text-only button so it does not compete with
+             the ten simulation buttons below. -->
+        <Button
+            android:id="@+id/btnAbout"
+            style="@style/Widget.MaterialComponents.Button.TextButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/menu_about_button"
+            android:textColor="@color/fluxo_accent_cyan"
+            android:layout_marginTop="4dp"
+            android:layout_marginBottom="16dp" />
 
         <Button
             android:id="@+id/btnNewtonianFormation"
