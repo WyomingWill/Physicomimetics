@@ -20,6 +20,12 @@
         </activity>
 
         <activity
+            android:name=".WelcomeActivity"
+            android:label="Welcome"
+            android:exported="false"
+            android:screenOrientation="fullSensor" />
+
+        <activity
             android:name=".particle.ParticleFormationActivity"
             android:label="Lennard-Jones Formations"
             android:exported="false"

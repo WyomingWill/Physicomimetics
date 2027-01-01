@@ -9,6 +9,7 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.lifecycleScope
 import com.example.combinedsimulations.R
 import com.example.combinedsimulations.ui.ButtonRows
+import com.example.combinedsimulations.ui.SimulationPaneLayout
 import com.example.combinedsimulations.fluxotaxis.sim.CptAlgorithm
 import com.example.combinedsimulations.fluxotaxis.sim.Scenario
 import com.google.android.material.slider.Slider
@@ -62,6 +63,8 @@ class FluxotaxisActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_fluxotaxis)
         ButtonRows.fitAll(findViewById(android.R.id.content))
+        // Shape of the canvas area for the landscape layout: the plume map may be drawn a little wider than tall.
+        findViewById<SimulationPaneLayout>(R.id.interfaceContainer).worldAspect = 1.25f
 
         simulationView = findViewById(R.id.simulationView)
         simulation = FluxotaxisSimulation()

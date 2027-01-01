@@ -8,6 +8,7 @@ import com.google.android.material.slider.Slider
 import com.google.android.material.tabs.TabLayout
 import com.example.combinedsimulations.R
 import com.example.combinedsimulations.ui.ButtonRows
+import com.example.combinedsimulations.ui.SimulationPaneLayout
 import kotlinx.coroutines.*
 
 class UniformCoverageActivity : AppCompatActivity() {
@@ -36,6 +37,8 @@ class UniformCoverageActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_uniform_coverage)
         ButtonRows.fitAll(findViewById(android.R.id.content))
+        // Shape of the canvas area for the landscape layout: the square arena has a histogram under it, so the pair is taller than wide.
+        findViewById<SimulationPaneLayout>(R.id.interfaceContainer).worldAspect = 0.75f
 
         simulationView = findViewById(R.id.simulationView)
         histogramView = findViewById(R.id.histogramView)

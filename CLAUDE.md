@@ -43,13 +43,15 @@ continuous days** before applying for production.
    the display-fixes PR); do not bump again until 1.1 has been uploaded. Planned contents (agreed 2026-12-31), prompted by tester feedback
    that people try the simulations without reading the Info tab, and that touch
    features (tapping the canvas to place goals/agents/obstacles) are undiscoverable:
-   - **Welcome / intro (owner chose "option C", both parts):**
-     (a) first-launch-only welcome cards (2-3 swipeable cards: what physicomimetics is,
-     touch the arena to place goals/agents/obstacles, sliders work live, Info tab
-     explains each model), with Skip, shown once (remember in SharedPreferences), and
-     re-openable from an "About / How to use" button on the main menu;
-     (b) a one-line reminder under the "Swarm Simulations" title on the main menu.
-     Ask the owner for his own wording.
+   - **Welcome / intro: DONE in code (PR `v1.1-welcome-landscape`, 2027-01-01), awaiting
+     the owner's test.** `WelcomeActivity` shows three cards (Back / Next buttons, swipe
+     left/right, Skip, dots) the first time the app opens (SharedPreferences file
+     `physicomimetics`, key `welcome_shown`) and again from the "About / How to use"
+     text button on the main menu; a one-line reminder sits under the "Swarm
+     Simulations" title. All wording is Claude's draft in `res/values/strings.xml`
+     (`welcome_*`, `menu_*`): the owner may still want to reword it. Swiping is a fling
+     gesture with a fade, deliberately not ViewPager2 (no new dependency). Card 3
+     lists what touch does; update it if the touch-hint answers below change that.
    - **Info tabs:** move the how-to-use / touch instructions to the **top** of each
      Info tab, before the explanation of the model.
    - **Canvas hint:** for simulations that use touch, draw a semi-transparent hint
@@ -63,14 +65,18 @@ continuous days** before applying for production.
      "before" state: `play-store/feedback/2026-12-31-*.jpg`. What was built is described
      under "App-wide conventions" below (`ui/ButtonRows`, `ui/StatsOverlay`,
      `ui/SimulationPaneLayout`). Not built, offer if asked: tap to hide/show the stats
-     band; side-by-side landscape layout for the other five simulations (`coverage`,
-     `kinetic`, `dinos`, `apo`, `fluxotaxis` still stack canvas above controls);
-     mixed-case button labels; stretching the world to the screen aspect (changes the
-     physics boundaries: only if the owner asks).
+     band; mixed-case button labels; stretching the world to the screen aspect (changes the
+     physics boundaries: only if the owner asks). The owner tested the display fixes
+     on 2027-01-01 and liked all of them; he then asked for the side-by-side landscape
+     layout on the other five simulations too and for the Kinetic Theory histogram to
+     be dark (white bars and text on black); both are in PR `v1.1-welcome-landscape`.
    - **Blank screen on open:** e.g. Split Newtonian opens to an empty black canvas with
      "Particles: 0" until Setup is pressed. Consider running Setup automatically on open
      so newcomers see a swarm immediately (ask the owner per simulation).
-   Ask the owner which simulations use touch and what each touch does.
+   **Touch hints: waiting for the owner** (asked 2027-01-01, he will get back). From
+   the code: `newtonian`, `particle`, `chain` tap = place an obstacle; `apo` tap = move
+   the optimum; `fluxotaxis` first tap = place the source, second tap = place the swarm
+   and start; the other five have no touch. Ask him to confirm before building hints.
    **Later:** an interactive **guided tour** (dimmed screen, highlighted target,
    animated finger, caption; advances when the user performs the step; "?" to replay),
    piloted on one touch-heavy simulation first, then rolled out. The owner decided
@@ -162,17 +168,24 @@ the app-wide conventions below from the start.
     `layout_width="wrap_content"` + `layout_weight="1"` + `android:minWidth="0dp"` on
     each button (width follows label length); rows of up to four keep `0dp` + weight.
     `Widget.Fluxo.Button` also sets `letterSpacing` 0.03.
-  - `ui/SimulationPaneLayout`: replaces the plain LinearLayout `interfaceContainer` in
-    `newtonian`, `particle`, `perfect`, `chain`, `honeycomb` (first child = canvas, last
-    child = controls ScrollView). It sizes the canvas from the world's aspect ratio
-    (`worldAspect`, set by the Activity when the world is not square: 700x400 in
-    `newtonian`/`particle`) and the real available space: upright = canvas on top, full
-    width, just tall enough for the world, at most half the height; wide (landscape,
-    at least 560dp wide) = canvas left at full height, controls right. One layout file
+  - `ui/SimulationPaneLayout`: the `interfaceContainer` of all ten simulations (first
+    child = canvas, last child = controls ScrollView; in `coverage` and `kinetic` the
+    first child is a vertical LinearLayout grouping the canvas and its histogram). It
+    arranges the two from the real available space. Wide (landscape, at least 560dp
+    wide) = canvas left at full height, controls right, canvas width from `worldAspect`
+    (set by the Activity when not 1: 700/400 in `newtonian`/`particle`, 0.75 in
+    `coverage`, 1.25 in `fluxotaxis`). Upright = canvas on top: if the XML gives the
+    canvas a `layout_weight` (`coverage`, `kinetic`, `dinos`, `apo`, `fluxotaxis`) that
+    split is kept as written; otherwise (`newtonian`, `particle`, `perfect`, `chain`,
+    `honeycomb`) the canvas is full width, just tall enough for the world, at most half
+    the height. One layout file
     covers every device; do **not** add `layout-land`/`layout-sw600dp` copies. The
     `layout_height="260dp"` still in those XML files is only a fallback that the
     container overrides. Only the on-screen size changes, never the simulated world.
 - **Rendering scale bug — check this on every new `SimulationView`:** if the view is wider than the world's shape (it used to have a fixed `260dp` height), computing `scale` from width alone (`scaleX = w / worldWidth; scaleY = scaleX`) makes content far taller than the view can show on wide devices. Android clips silently, so the visible slice reads as "stretched horizontally" even though nothing was actually stretched. Fix: `scale = min(w / worldWidth, h / worldHeight)`. This bug was found and fixed in `newtonian`, `particle`, `perfect`, `chain`, `honeycomb` — check any new module against it too. `kinetic/` deliberately does something different (a wide Couette-flow corridor, walls hardcoded to span full canvas width) — don't "fix" that one without understanding it first.
+- **User-facing wording that the owner may want to edit goes in `res/values/strings.xml`**
+  (started with the welcome cards). In that file apostrophes must be written `\'`.
+  Older screens still have their text inline in layouts and Activities.
 - **XML comments must never contain `--`.** This has caused parse failures multiple times in this project. Always run a full XML parse (`xml.etree.ElementTree`) over every touched `.xml` file, not just a `grep`-based heuristic, as the last step before delivering.
 - Theme styling (teal buttons, cyan sliders) is applied **once**, app-wide, via `AppTheme`. Don't add per-widget `android:backgroundTint`/`app:thumbColor`/etc. overrides on new sliders/buttons — the theme already supplies them; duplicating is dead weight.
 

@@ -19,6 +19,16 @@ class MainMenuActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main_menu)
 
+        findViewById<android.view.View>(R.id.btnAbout).setOnClickListener {
+            startActivity(Intent(this, WelcomeActivity::class.java))
+        }
+
+        // First time the app is opened on this device: show the welcome cards once.
+        // (savedInstanceState is null only on a fresh start, not after a rotation.)
+        if (savedInstanceState == null && WelcomeActivity.isFirstLaunch(this)) {
+            startActivity(Intent(this, WelcomeActivity::class.java))
+        }
+
         findViewById<android.view.View>(R.id.btnParticleFormation).setOnClickListener {
             startActivity(Intent(this, ParticleFormationActivity::class.java))
         }

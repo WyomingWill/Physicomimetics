@@ -15,10 +15,14 @@ import kotlin.math.roundToInt
  * It sizes the canvas from the shape of the simulated world (worldAspect = world width
  * divided by world height, set by the Activity) and from the space really available:
  *
- *  - Tall space (phone or tablet held upright): canvas on top at full width, just tall
- *    enough to show the whole world at that width, but never more than half the height
- *    so the controls stay reachable.
+ *  - Tall space (phone or tablet held upright): canvas on top, controls below.
+ *    If the layout XML gives the canvas a layout_weight, that split is kept exactly as
+ *    written. Otherwise the canvas is made just tall enough to show the whole world at
+ *    full width, but never more than half the height so the controls stay reachable.
  *  - Wide space (landscape): canvas on the left at full height, controls on the right.
+ *
+ * The "canvas" child may itself be a group, for example a vertical LinearLayout holding
+ * a simulation view with a histogram under it.
  *
  * Only the on-screen size of the canvas changes. The simulated world, and so the
  * physics, is exactly the same as before.
@@ -45,6 +49,16 @@ class SimulationPaneLayout @JvmOverloads constructor(
         isBaselineAligned = false
     }
 
+    // The two children's sizes as written in the layout XML, remembered the first time
+    // through so the upright arrangement can be restored after a spell side by side.
+    private var remembered = false
+    private var xmlCanvasWidth = 0
+    private var xmlCanvasHeight = 0
+    private var xmlCanvasWeight = 0f
+    private var xmlControlsWidth = 0
+    private var xmlControlsHeight = 0
+    private var xmlControlsWeight = 0f
+
     private fun dp(value: Float): Int =
         TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, value, resources.displayMetrics)
             .roundToInt()
@@ -59,6 +73,16 @@ class SimulationPaneLayout @JvmOverloads constructor(
     private fun arrange(w: Int, h: Int) {
         val canvasParams = getChildAt(0).layoutParams as LayoutParams
         val controlsParams = getChildAt(childCount - 1).layoutParams as LayoutParams
+
+        if (!remembered) {
+            xmlCanvasWidth = canvasParams.width
+            xmlCanvasHeight = canvasParams.height
+            xmlCanvasWeight = canvasParams.weight
+            xmlControlsWidth = controlsParams.width
+            xmlControlsHeight = controlsParams.height
+            xmlControlsWeight = controlsParams.weight
+            remembered = true
+        }
 
         val sideBySide = w >= dp(SIDE_BY_SIDE_MIN_WIDTH_DP) && w >= h * 1.2f
 
@@ -75,6 +99,15 @@ class SimulationPaneLayout @JvmOverloads constructor(
             controlsParams.width = 0
             controlsParams.height = LayoutParams.MATCH_PARENT
             controlsParams.weight = 1f
+        } else if (xmlCanvasWeight > 0f) {
+            // The layout XML shares the height out by weight: keep it as written.
+            if (orientation != VERTICAL) orientation = VERTICAL
+            canvasParams.width = xmlCanvasWidth
+            canvasParams.height = xmlCanvasHeight
+            canvasParams.weight = xmlCanvasWeight
+            controlsParams.width = xmlControlsWidth
+            controlsParams.height = xmlControlsHeight
+            controlsParams.weight = xmlControlsWeight
         } else {
             if (orientation != VERTICAL) orientation = VERTICAL
             // Tall enough to show the whole world at full width, within limits.
