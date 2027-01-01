@@ -4,7 +4,9 @@ import android.content.Context
 import android.graphics.*
 import android.util.AttributeSet
 import android.view.View
+import android.view.MotionEvent
 import com.example.combinedsimulations.ui.StatsOverlay
+import com.example.combinedsimulations.ui.TouchHint
 import com.example.combinedsimulations.ui.onOff
 import kotlin.math.min
 
@@ -23,6 +25,7 @@ class SimulationView @JvmOverloads constructor(
     private val obstaclePaint = Paint().apply { color = Color.GREEN; style = Paint.Style.FILL; isAntiAlias = true }
     private val backgroundPaint = Paint().apply { color = Color.BLACK; style = Paint.Style.FILL }
     private val stats = StatsOverlay(context)
+    private val touchHint = TouchHint(this)
 
     private var scaleX = 1f
     private var scaleY = 1f
@@ -39,6 +42,13 @@ class SimulationView @JvmOverloads constructor(
             val simY = (screenY - offsetY) / scaleY
             sim.addObstacle(simX, simY)
         }
+    }
+
+    /** Any touch on the canvas removes the "tap here" hint. Runs before the Activity's
+     *  own touch listener and does not interfere with it. */
+    override fun dispatchTouchEvent(event: MotionEvent): Boolean {
+        if (event.actionMasked == MotionEvent.ACTION_DOWN) touchHint.dismiss()
+        return super.dispatchTouchEvent(event)
     }
 
     override fun onSizeChanged(w: Int, h: Int, oldw: Int, oldh: Int) {
@@ -95,5 +105,6 @@ class SimulationView @JvmOverloads constructor(
             String.format("G Phase Transition: %.2f", sim.getPhaseTransitionG()),
             String.format("Abandon Goal Force: %.2f", sim.getAbandonGoalForce())
         )
+        touchHint.draw(canvas, "Tap here to place an obstacle")
     }
 }

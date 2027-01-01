@@ -4,7 +4,9 @@ import android.content.Context
 import android.graphics.*
 import android.util.AttributeSet
 import android.view.View
+import android.view.MotionEvent
 import com.example.combinedsimulations.ui.StatsOverlay
+import com.example.combinedsimulations.ui.TouchHint
 
 class ApoSimulationView @JvmOverloads constructor(
     context: Context,
@@ -28,6 +30,7 @@ class ApoSimulationView @JvmOverloads constructor(
     private val trailPaint = Paint().apply { color = Color.rgb(200, 0, 200); style = Paint.Style.FILL; isAntiAlias = true }
     private val backgroundPaint = Paint().apply { color = Color.BLACK; style = Paint.Style.FILL }
     private val stats = StatsOverlay(context)
+    private val touchHint = TouchHint(this)
 
     private var scale = 1f
     private var offsetX = 0f
@@ -43,6 +46,13 @@ class ApoSimulationView @JvmOverloads constructor(
         val x = (screenX - offsetX) / scale
         val y = -(screenY - offsetY) / scale
         return x to y
+    }
+
+    /** Any touch on the canvas removes the "tap here" hint. Runs before the Activity's
+     *  own touch listener and does not interfere with it. */
+    override fun dispatchTouchEvent(event: MotionEvent): Boolean {
+        if (event.actionMasked == MotionEvent.ACTION_DOWN) touchHint.dismiss()
+        return super.dispatchTouchEvent(event)
     }
 
     override fun onSizeChanged(w: Int, h: Int, oldw: Int, oldh: Int) {
@@ -98,6 +108,7 @@ class ApoSimulationView @JvmOverloads constructor(
             "Zoom: " + sim.zoom,
             String.format("Distance to Optimum: %.3f", sim.apomin)
         )
+        touchHint.draw(canvas, "Tap here to move the optimum")
     }
 
     private fun updateFitnessBitmap(sim: ApoSimulation) {

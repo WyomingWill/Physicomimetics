@@ -95,10 +95,17 @@ continuous days** before applying for production.
    - **Main menu rotates: DONE in the same PR.** `MainMenuActivity` was
      `sensorPortrait`; the owner wants the menu to keep the orientation the device is
      held in when leaving a simulation, so it is now `fullSensor` like every other screen.
-   - **Canvas hint:** for simulations that use touch, draw a semi-transparent hint
-     inside the SimulationView (e.g. "Tap to place the goal") that disappears on first
-     touch or after a few seconds. No new layout space: the screens are already crowded,
-     so the owner rejected a permanent hint line above the buttons.
+   - **Canvas touch hints: DONE in code (PR `v1.1-touch-hints`, 2027-01-01), awaiting
+     the owner's test.** `ui/TouchHint` draws a rounded see-through label near the top
+     of the canvas; no layout space (the owner had rejected a permanent hint line above
+     the buttons). `newtonian`, `particle`, `chain`: "Tap here to place an obstacle";
+     `apo`: "Tap here to move the optimum"; these show for 8 seconds from when the
+     screen opens, then fade, or vanish on the first touch of the canvas, and come back
+     each time the screen is opened. `fluxotaxis`: "Tap the map to place the chemical
+     source" then "Now tap where the swarm should start"; these stay until the tap is
+     made, because nothing happens there without them. The list of what touch does was
+     read from the code; the owner was asked twice to confirm it and then said to go
+     ahead, so treat it as unconfirmed if he reports a missing touch feature.
    - **Display fixes: DONE in code (PR `v1.1-display-fixes`, 2026-12-31), awaiting the
      owner's test on phone and tablet.** Tester/owner feedback was: five-button labels
      broke mid-word ("REMO/VE"), the stats text was huge on the tablet and covered the
@@ -114,10 +121,6 @@ continuous days** before applying for production.
    - **Blank screen on open:** e.g. Split Newtonian opens to an empty black canvas with
      "Particles: 0" until Setup is pressed. Consider running Setup automatically on open
      so newcomers see a swarm immediately (ask the owner per simulation).
-   **Touch hints: waiting for the owner** (asked 2027-01-01, he will get back). From
-   the code: `newtonian`, `particle`, `chain` tap = place an obstacle; `apo` tap = move
-   the optimum; `fluxotaxis` first tap = place the source, second tap = place the swarm
-   and start; the other five have no touch. Ask him to confirm before building hints.
    **Later:** an interactive **guided tour** (dimmed screen, highlighted target,
    animated finger, caption; advances when the user performs the step; "?" to replay),
    piloted on one touch-heavy simulation first, then rolled out. The owner decided
@@ -200,6 +203,11 @@ the app-wide conventions below from the start.
     are shown with `onOff()`. Any other canvas text (histogram titles, the plume
     "Loading..." line) uses `StatsOverlay.textSizePx(context)` and positions derived
     from the text size.
+  - `ui/TouchHint`: the on-canvas "tap here" prompt for views that react to touch.
+    `touchHint.draw(canvas, "Tap here to ...")` last in `onDraw` (after the stats), and
+    `touchHint.dismiss()` from an overridden `dispatchTouchEvent` on ACTION_DOWN, so the
+    Activity's touch listener needs no change. Pass `stayUntilCleared = true` where the
+    tap is a required step (plume). Add one to any new view that handles touch.
   - `ui/ButtonRows.fitAll(findViewById(android.R.id.content))`: called right after
     `setContentView` in every simulation Activity. After layout it measures each label
     with the device's real font and shrinks the text of a whole button row (not below
