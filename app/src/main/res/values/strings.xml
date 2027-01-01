@@ -8,7 +8,7 @@
     -->
 
     <!-- Main menu: the line under the Swarm Simulations title, and the button below it. -->
-    <string name="menu_reminder">Pick a simulation, press Setup, then Start. Each one has a How To tab.</string>
+    <string name="menu_reminder">Pick a simulation. Its How To tab tells you which buttons to press.</string>
     <string name="menu_about_button">About / How to use</string>
 
     <!-- Welcome card 1 -->
@@ -17,7 +17,7 @@
 
     <!-- Welcome card 2 -->
     <string name="welcome_title_2">Run it, then change it</string>
-    <string name="welcome_body_2">Pick a simulation from the menu. Press Setup to create the swarm, then Start to set it moving.\n\nMove the sliders while it runs. Most of them take effect immediately, so you can watch the swarm respond as you change a force, the friction or the spacing.</string>
+    <string name="welcome_body_2">Pick a simulation from the menu. Most need two button presses: Setup creates the swarm, and a second button such as Start, Move Agents or Move Robots sets it moving. A few need more steps. The How To tab of each simulation lists them.\n\nMove the sliders while it runs. Most of them take effect immediately, so you can watch the swarm respond as you change a force, the friction or the spacing.</string>
 
     <!-- Welcome card 3 -->
     <string name="welcome_title_3">Touch the arena</string>

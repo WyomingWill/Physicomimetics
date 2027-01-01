@@ -59,6 +59,14 @@ continuous days** before applying for production.
      rename it). See "App-wide conventions". While moving the text, three mismatches
      with the real button names were corrected (`perfect` said Setup Agents / Move
      Agents; `newtonian` and `particle` said Toggle Formation / Toggle Goal).
+   - **Wording follow-ups from the owner (PR `v1.1-wording`, 2027-01-01):** the Kinetic
+     tab title is two lines ("Kinetic Theory" / "(Couette Flow)", a `\n` in the TabItem
+     text); `newtonian`/`particle` How To says "Goal turns the attractive force on and
+     off"; Info texts follow menu order (Split Newtonian is first and stands alone,
+     Lennard-Jones second refers back to it: keep it that way if the order changes);
+     the menu reminder and welcome card 2 no longer promise "Setup, then Start", since
+     button names and the number of steps differ per simulation (Claude chose to change
+     the wording rather than rename buttons; the owner had left both options open).
    - **Main menu rotates: DONE in the same PR.** `MainMenuActivity` was
      `sensorPortrait`; the owner wants the menu to keep the orientation the device is
      held in when leaving a simulation, so it is now `fullSensor` like every other screen.

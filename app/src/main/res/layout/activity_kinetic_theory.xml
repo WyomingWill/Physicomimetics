@@ -20,7 +20,7 @@
         <com.google.android.material.tabs.TabItem
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Kinetic Theory (Couette Flow)" />
+            android:text="Kinetic Theory\n(Couette Flow)" />
 
         <com.google.android.material.tabs.TabItem
             android:layout_width="wrap_content"

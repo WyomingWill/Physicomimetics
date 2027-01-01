@@ -24,7 +24,7 @@ class ParticleFormationActivity : AppCompatActivity() {
 
         Touch the graphics area to place obstacles.
 
-        Formation switches between triangular and square lattices; Goal turns the attractive pull on and off.
+        Formation switches between triangular and square lattices; Goal turns the attractive force on and off.
 
         Add, Remove, and Disable change the particle count live.
 
@@ -35,7 +35,7 @@ class ParticleFormationActivity : AppCompatActivity() {
     private val infoText = """
         WHAT IS IT?
 
-        Multiple particles self-organize into a triangular or square lattice using a generalized Lennard-Jones force law - the same style of force that governs molecular bonds, repulsive at short range and attractive at longer range, with a well-defined "desired separation" distance between neighbors.
+        Like Split Newtonian Formations, but particles self-organize using a generalized Lennard-Jones force law - the same style of force that governs molecular bonds, repulsive at short range and attractive at longer range, with a well-defined "desired separation" distance between neighbors.
 
         HOW IT WORKS
 
