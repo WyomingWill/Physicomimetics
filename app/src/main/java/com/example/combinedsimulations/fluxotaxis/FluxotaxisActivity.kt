@@ -50,9 +50,13 @@ class FluxotaxisActivity : AppCompatActivity() {
     private val howToText = """
         Tap the map to place the plume's emitter, then tap again to place the swarm's starting point -- the run starts automatically on that second tap.
 
+        You can tap anywhere: the wind is set automatically to blow from the emitter toward the swarm, so the plume always reaches it.
+
         Dimension/Obstacles/Obstacle size control the randomly generated building layout (buildings may overlap freely, but non-overlapping ones are always spaced wide enough for two robots to pass through side by side).
 
-        The wind direction spinner and Turbulence speed slider control the plume's mean wind and how fast its turbulence evolves (1 matches the original's own turbulence rate; higher values make it visibly swing within seconds instead of tens of seconds).
+        To choose the wind yourself, pick a fixed direction in the wind spinner before placing the emitter; the swarm then has to start downwind of it to pick up the plume.
+
+        The Turbulence speed slider controls how fast the wind's turbulence evolves (1 matches the original's own turbulence rate; higher values make it visibly swing within seconds instead of tens of seconds).
 
         Show wind vectors overlays the live wind field as arrows; 1:1 keeps their length/angle proportional between axes rather than exaggerating whichever axis is naturally smaller.
 
@@ -163,13 +167,20 @@ class FluxotaxisActivity : AppCompatActivity() {
         }
 
         val windSpinner = findViewById<Spinner>(R.id.spinnerWindDirection)
-        windSpinner.adapter = ArrayAdapter(this, R.layout.fluxo_spinner_item, windPresets.map { it.label })
+        // First entry is automatic wind (the default); the four fixed directions follow.
+        val windLabels = listOf("Automatic (from source toward swarm)") + windPresets.map { it.label }
+        windSpinner.adapter = ArrayAdapter(this, R.layout.fluxo_spinner_item, windLabels)
             .apply { setDropDownViewResource(R.layout.fluxo_spinner_dropdown_item) }
         windSpinner.setSelection(0)
         windSpinner.onItemSelectedListener = object : android.widget.AdapterView.OnItemSelectedListener {
             override fun onItemSelected(parent: android.widget.AdapterView<*>?, view: View?, position: Int, id: Long) {
-                simulation.meanU = windPresets[position].meanU
-                simulation.meanV = windPresets[position].meanV
+                if (position == 0) {
+                    simulation.autoWind = true
+                } else {
+                    simulation.autoWind = false
+                    simulation.meanU = windPresets[position - 1].meanU
+                    simulation.meanV = windPresets[position - 1].meanV
+                }
             }
             override fun onNothingSelected(parent: android.widget.AdapterView<*>?) {}
         }

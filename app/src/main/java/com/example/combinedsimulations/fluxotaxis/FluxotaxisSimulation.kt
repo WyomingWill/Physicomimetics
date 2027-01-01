@@ -6,6 +6,7 @@ import com.example.combinedsimulations.fluxotaxis.sim.MapGenerator
 import com.example.combinedsimulations.fluxotaxis.sim.Scenario
 import com.example.combinedsimulations.fluxotaxis.sim.SimulationEngine
 import com.example.combinedsimulations.fluxotaxis.sim.WorldMap
+import kotlin.math.abs
 import kotlin.random.Random
 
 /**
@@ -26,7 +27,36 @@ class FluxotaxisSimulation {
 
     var numAgents = 12
     var algorithm = CptAlgorithm.FLUXOTAXIS
-    var meanU = 0.05; var meanV = 0.77 // "From the North" default -- see WindPreset in the Activity
+    var meanU = 0.05; var meanV = 0.77 // "From the North" -- see WindPreset in the Activity
+
+    /**
+     * Automatic wind (the default): when a run starts, the wind is set to blow from
+     * the source toward the swarm's start point, using whichever of the four compass
+     * directions is closest. The swarm therefore always starts downwind of the source,
+     * wherever the user taps, so the plume reaches it and there is something to trace.
+     * Set to false (by choosing a fixed direction in the wind spinner) to use
+     * meanU/meanV as given, e.g. to try a swarm that starts crosswind or upwind.
+     */
+    var autoWind = true
+
+    /** "North", "East", "South" or "West": where the wind of the current run blows
+     *  from. Only meaningful in automatic mode; shown in the status line. */
+    var autoWindFrom = "North"
+        private set
+
+    /** Same magnitudes as the fixed presets in the Activity: 0.77 along the wind,
+     *  0.05 across it. Screen X grows to the right, screen Y grows downward. */
+    private fun applyAutoWind() {
+        val dx = swarmLx - sourceX
+        val dy = swarmLy - sourceY
+        if (abs(dx) >= abs(dy)) {
+            if (dx >= 0) { meanU = 0.77; meanV = 0.05; autoWindFrom = "West" }
+            else { meanU = -0.77; meanV = 0.05; autoWindFrom = "East" }
+        } else {
+            if (dy >= 0) { meanU = 0.05; meanV = 0.77; autoWindFrom = "North" }
+            else { meanU = 0.05; meanV = -0.77; autoWindFrom = "South" }
+        }
+    }
     var windBandwidth = 0.01
     var castingEnabled = true
 
@@ -90,7 +120,11 @@ class FluxotaxisSimulation {
                 }
                 sourceX = gridX; sourceY = gridY
                 placementMode = PlacementMode.SWARM
-                statusMessage = "Source set. Now tap where the agent swarm should start."
+                statusMessage = if (autoWind) {
+                    "Source set. Now tap where the swarm should start. The wind will blow from the source toward the swarm."
+                } else {
+                    "Source set. Now tap where the swarm should start."
+                }
             }
             PlacementMode.SWARM -> {
                 if (map.isBlockedRegionSquare(gridX.toDouble(), gridY.toDouble(), Scenario.SENS_RADIUS)) {
@@ -113,6 +147,7 @@ class FluxotaxisSimulation {
             return
         }
         val cfg = MapConfig(mapSeed, mapDimension, numBlocks, blockSize)
+        if (autoWind) applyAutoWind()
         Scenario.MEAN_U = meanU
         Scenario.MEAN_V = meanV
         Scenario.WIND_BANDWIDTH = windBandwidth
@@ -127,7 +162,11 @@ class FluxotaxisSimulation {
             algorithm = algorithm,
             plumeSeed = Random.nextLong(),
         )
-        statusMessage = "Running ${algorithm.label} with $numAgents agents."
+        statusMessage = if (autoWind) {
+            "Running ${algorithm.label} with $numAgents agents. Wind from the $autoWindFrom."
+        } else {
+            "Running ${algorithm.label} with $numAgents agents."
+        }
     }
 
     fun resetSwarmOnly() {
