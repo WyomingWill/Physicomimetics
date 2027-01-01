@@ -17,7 +17,7 @@ class KineticTheoryActivity : AppCompatActivity() {
     private lateinit var simulation: KineticTheorySimulation
     private var simulationJob: Job? = null
 
-    private var Delay = 16
+    private var ticksPerUpdate = 1
 
     // Shown on the "How To" tab. One short paragraph per sentence so it can be skimmed.
     private val howToText = """
@@ -25,7 +25,7 @@ class KineticTheoryActivity : AppCompatActivity() {
 
         Wall Velocity controls how fast the two walls move; Temperature controls how much random kinetic energy is present.
 
-        The Speed slider controls how many milliseconds pass between simulation steps (lower is faster).
+        Speed runs several simulation steps per screen update, so everything happens faster; it does not change the physics.
 
         The histogram shows the velocity profile across the corridor.
     """.trimIndent()
@@ -104,22 +104,24 @@ class KineticTheoryActivity : AppCompatActivity() {
                 String.format("Temperature: %.3f", value)
         }
 
-        findViewById<Slider>(R.id.sliderDelay).addOnChangeListener { _, value, _ ->
-            Delay = value.toInt()
-            findViewById<android.widget.TextView>(R.id.labelDelay).text =
-                String.format("Speed (Delay ms): %d", value.toInt())
+        findViewById<Slider>(R.id.sliderTicksPerUpdate).addOnChangeListener { _, value, _ ->
+            ticksPerUpdate = value.toInt()
+            findViewById<android.widget.TextView>(R.id.labelTicksPerUpdate).text =
+                "Speed: " + value.toInt() + "x"
         }
     }
 
     private fun startSimulation() {
         simulationJob = lifecycleScope.launch {
             while (isActive) {
-                simulation.update()
+                // Same pattern as the other simulations: several physics steps per
+                // screen update, then a fixed short pause. Speed never alters a step.
+                repeat(ticksPerUpdate) { simulation.update() }
                 withContext(Dispatchers.Main) {
                     simulationView.invalidate()
                     histogramView.invalidate()
                 }
-                delay(Delay.toLong())
+                delay(16)
             }
         }
     }

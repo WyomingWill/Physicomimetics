@@ -26,7 +26,7 @@ class DinosActivity : AppCompatActivity() {
 
         Toggle Goal turns the attractive force on and off.
 
-        Ticks per Update lets you run several simulation steps per screen update, since it can be slow at high dino/drone counts.
+        Speed runs several simulation steps per screen update, so everything happens faster; it does not change the physics.
     """.trimIndent()
 
     // Shown on the "Info" tab: what the model is and how it works.
@@ -144,7 +144,7 @@ class DinosActivity : AppCompatActivity() {
         findViewById<Slider>(R.id.sliderTicksPerUpdate).addOnChangeListener { _, value, _ ->
             ticksPerUpdate = value.toInt()
             findViewById<android.widget.TextView>(R.id.labelTicksPerUpdate).text =
-                "Ticks per Update: " + value.toInt()
+                "Speed: " + value.toInt() + "x"
         }
     }
 

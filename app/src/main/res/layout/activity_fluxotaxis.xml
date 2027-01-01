@@ -174,7 +174,7 @@
                     </LinearLayout>
 
                     <TextView android:id="@+id/labelSpeed" android:layout_width="match_parent" android:layout_height="wrap_content"
-                        android:text="Ticks per Update: 1" android:textColor="#FFFFFF" android:layout_marginTop="8dp" />
+                        android:text="Speed: 1x" android:textColor="#FFFFFF" android:layout_marginTop="8dp" />
                     <com.google.android.material.slider.Slider android:id="@+id/sliderSpeed"
                         android:layout_width="match_parent" android:layout_height="wrap_content"
                         android:valueFrom="1" android:valueTo="50" android:value="1" android:stepSize="1" />

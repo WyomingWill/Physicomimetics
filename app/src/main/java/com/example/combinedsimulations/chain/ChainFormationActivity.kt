@@ -32,7 +32,7 @@ class ChainFormationActivity : AppCompatActivity() {
 
         Max Distance (shown on screen) tracks the largest gap ever seen between any two particles, a rough gauge of how straight or curved the chain has become.
 
-        Ticks per Update lets you run several simulation steps per screen update, since it can be slow at high particle counts.
+        Speed runs several simulation steps per screen update, so everything happens faster; it does not change the physics.
     """.trimIndent()
 
     // Shown on the "Info" tab: what the model is and how it works.
@@ -157,7 +157,7 @@ class ChainFormationActivity : AppCompatActivity() {
         findViewById<Slider>(R.id.sliderTicksPerUpdate).addOnChangeListener { _, value, _ ->
             ticksPerUpdate = value.toInt()
             findViewById<android.widget.TextView>(R.id.labelTicksPerUpdate).text =
-                "Ticks per Update: " + value.toInt()
+                "Speed: " + value.toInt() + "x"
         }
 
         simulationView.setOnTouchListener { v, event ->

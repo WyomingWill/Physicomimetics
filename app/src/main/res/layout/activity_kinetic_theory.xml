@@ -116,11 +116,11 @@
                         android:layout_width="match_parent" android:layout_height="wrap_content"
                         android:valueFrom="0.001" android:valueTo="0.04" android:value="0.01" android:stepSize="0.001" />
 
-                    <TextView android:id="@+id/labelDelay" android:layout_width="match_parent" android:layout_height="wrap_content"
-                        android:text="Speed (Delay ms): 16" android:textColor="#FFFFFF" android:layout_marginTop="8dp" />
-                    <com.google.android.material.slider.Slider android:id="@+id/sliderDelay"
+                    <TextView android:id="@+id/labelTicksPerUpdate" android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:text="Speed: 1x" android:textColor="#FFFFFF" android:layout_marginTop="8dp" />
+                    <com.google.android.material.slider.Slider android:id="@+id/sliderTicksPerUpdate"
                         android:layout_width="match_parent" android:layout_height="wrap_content"
-                        android:valueFrom="0" android:valueTo="200" android:value="16" android:stepSize="1" />
+                        android:valueFrom="1" android:valueTo="50" android:value="1" android:stepSize="1" />
 
                 </LinearLayout>
             </ScrollView>
