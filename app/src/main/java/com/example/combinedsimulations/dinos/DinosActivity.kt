@@ -8,6 +8,7 @@ import com.google.android.material.slider.Slider
 import com.google.android.material.tabs.TabLayout
 import com.example.combinedsimulations.R
 import com.example.combinedsimulations.ui.ButtonRows
+import com.example.combinedsimulations.ui.SimTabs
 import kotlinx.coroutines.*
 
 class DinosActivity : AppCompatActivity() {
@@ -17,6 +18,18 @@ class DinosActivity : AppCompatActivity() {
     private var droneJob: Job? = null
     private var ticksPerUpdate = 1
 
+    // Shown on the "How To" tab. One short paragraph per sentence so it can be skimmed.
+    private val howToText = """
+        Tap Setup, then Run Dinos to let the chemical trail build up (animates 100 steps), then Move Drones to send the formation toward the goal - it stops automatically when a drone arrives.
+
+        Toggle Min/Max switches between minimizing and maximizing chemical exposure.
+
+        Toggle Goal turns the pull toward the goal on and off.
+
+        Ticks per Update lets you run several simulation steps per screen update, since it can be slow at high dino/drone counts.
+    """.trimIndent()
+
+    // Shown on the "Info" tab: what the model is and how it works.
     private val infoText = """
         WHAT IS IT?
 
@@ -25,10 +38,6 @@ class DinosActivity : AppCompatActivity() {
         HOW IT WORKS
 
         Dinoflagellates wander using simple slime-mold-style rules, depositing chemical as they move; the chemical then diffuses and slowly evaporates. Drones self-organize into a lattice using the split-Newtonian force law, plus a secondary force that nudges each pair of drones toward whichever one is currently sensing a better (lower, or higher, depending on the mode) chemical reading.
-
-        HOW TO USE IT
-
-        Tap Setup, then Run Dinos to let the chemical trail build up (animates 100 steps), then Move Drones to send the formation toward the goal - it stops automatically when a drone arrives. Toggle Min/Max switches between minimizing and maximizing chemical exposure. Toggle Goal turns the pull toward the goal on and off. Ticks per Update lets you run several simulation steps per screen update, since it can be slow at high dino/drone counts.
     """.trimIndent()
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -45,24 +54,14 @@ class DinosActivity : AppCompatActivity() {
     }
 
     private fun setupTabs() {
-        val tabLayout = findViewById<TabLayout>(R.id.tabLayout)
-        val interfaceContainer = findViewById<View>(R.id.interfaceContainer)
-        val infoContainer = findViewById<View>(R.id.infoContainer)
+        findViewById<android.widget.TextView>(R.id.howToText).text = howToText
         findViewById<android.widget.TextView>(R.id.infoText).text = infoText
-
-        tabLayout.addOnTabSelectedListener(object : TabLayout.OnTabSelectedListener {
-            override fun onTabSelected(tab: TabLayout.Tab) {
-                if (tab.position == 0) {
-                    interfaceContainer.visibility = View.VISIBLE
-                    infoContainer.visibility = View.GONE
-                } else {
-                    interfaceContainer.visibility = View.GONE
-                    infoContainer.visibility = View.VISIBLE
-                }
-            }
-            override fun onTabUnselected(tab: TabLayout.Tab) {}
-            override fun onTabReselected(tab: TabLayout.Tab) {}
-        })
+        SimTabs.setup(
+            findViewById<TabLayout>(R.id.tabLayout),
+            findViewById<View>(R.id.interfaceContainer),
+            findViewById<View>(R.id.howToContainer),
+            findViewById<View>(R.id.infoContainer)
+        )
     }
 
     private fun setupControls() {

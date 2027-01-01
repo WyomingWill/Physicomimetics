@@ -9,6 +9,7 @@ import com.google.android.material.slider.Slider
 import com.google.android.material.tabs.TabLayout
 import com.example.combinedsimulations.R
 import com.example.combinedsimulations.ui.ButtonRows
+import com.example.combinedsimulations.ui.SimTabs
 import com.example.combinedsimulations.ui.SimulationPaneLayout
 import kotlinx.coroutines.*
 
@@ -17,6 +18,18 @@ class NewtonianFormationActivity : AppCompatActivity() {
     private lateinit var simulation: ParticleSimulation
     private var simulationJob: Job? = null
 
+    // Shown on the "How To" tab. One short paragraph per sentence so it can be skimmed.
+    private val howToText = """
+        Tap Setup, then Start.
+
+        Touch the screen to place obstacles.
+
+        Formation switches between triangular and square lattices; Goal turns a pull toward a fixed point on and off.
+
+        Add, Remove, and Disable adjust particle count live.
+    """.trimIndent()
+
+    // Shown on the "Info" tab: what the model is and how it works.
     private val infoText = """
         WHAT IS IT?
 
@@ -25,10 +38,6 @@ class NewtonianFormationActivity : AppCompatActivity() {
         HOW IT WORKS
 
         The Gravitational Constant, Power, and Force Maximum sliders control the strength and shape of the force. A phase-transition threshold (shown on screen as "G Phase Transition") indicates roughly how strong the force needs to be to form a stable lattice at the current settings.
-
-        HOW TO USE IT
-
-        Tap Setup, then Start. Touch the screen to place obstacles. Toggle Formation switches triangular and square lattices; Toggle Goal enables a pull toward a fixed point. Add, Remove, and Disable adjust particle count live.
     """.trimIndent()
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -48,24 +57,14 @@ class NewtonianFormationActivity : AppCompatActivity() {
     }
 
     private fun setupTabs() {
-        val tabLayout = findViewById<TabLayout>(R.id.tabLayout)
-        val interfaceContainer = findViewById<View>(R.id.interfaceContainer)
-        val infoContainer = findViewById<View>(R.id.infoContainer)
+        findViewById<android.widget.TextView>(R.id.howToText).text = howToText
         findViewById<android.widget.TextView>(R.id.infoText).text = infoText
-
-        tabLayout.addOnTabSelectedListener(object : TabLayout.OnTabSelectedListener {
-            override fun onTabSelected(tab: TabLayout.Tab) {
-                if (tab.position == 0) {
-                    interfaceContainer.visibility = View.VISIBLE
-                    infoContainer.visibility = View.GONE
-                } else {
-                    interfaceContainer.visibility = View.GONE
-                    infoContainer.visibility = View.VISIBLE
-                }
-            }
-            override fun onTabUnselected(tab: TabLayout.Tab) {}
-            override fun onTabReselected(tab: TabLayout.Tab) {}
-        })
+        SimTabs.setup(
+            findViewById<TabLayout>(R.id.tabLayout),
+            findViewById<View>(R.id.interfaceContainer),
+            findViewById<View>(R.id.howToContainer),
+            findViewById<View>(R.id.infoContainer)
+        )
     }
 
     private fun setupControls() {

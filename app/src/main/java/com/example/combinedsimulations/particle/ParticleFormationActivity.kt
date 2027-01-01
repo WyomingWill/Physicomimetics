@@ -9,6 +9,7 @@ import com.google.android.material.slider.Slider
 import com.google.android.material.tabs.TabLayout
 import com.example.combinedsimulations.R
 import com.example.combinedsimulations.ui.ButtonRows
+import com.example.combinedsimulations.ui.SimTabs
 import com.example.combinedsimulations.ui.SimulationPaneLayout
 import kotlinx.coroutines.*
 
@@ -17,6 +18,20 @@ class ParticleFormationActivity : AppCompatActivity() {
     private lateinit var simulation: ParticleSimulation
     private var simulationJob: Job? = null
 
+    // Shown on the "How To" tab. One short paragraph per sentence so it can be skimmed.
+    private val howToText = """
+        Tap Setup to create particles, then Start to watch them self-organize.
+
+        Touch the graphics area to place obstacles.
+
+        Formation switches between triangular and square lattices; Goal turns the attractive pull on and off.
+
+        Add, Remove, and Disable change the particle count live.
+
+        The Lennard-Jones Constant and Power sliders shape the force curve; Desired Separation sets the target spacing.
+    """.trimIndent()
+
+    // Shown on the "Info" tab: what the model is and how it works.
     private val infoText = """
         WHAT IS IT?
 
@@ -25,10 +40,6 @@ class ParticleFormationActivity : AppCompatActivity() {
         HOW IT WORKS
 
         Each particle senses nearby neighbors within its field of view and computes a force based on their distance. The force smoothly transitions from strongly repulsive (too close) to attractive (too far), settling near the desired separation. An optional goal force pulls the whole formation toward a fixed point, and green obstacles exert a simple linear repulsive force.
-
-        HOW TO USE IT
-
-        Tap Setup to create particles, then Start to watch them self-organize. Touch the graphics area to place obstacles. Toggle Formation switches between triangular and square lattices; Toggle Goal turns the attractive pull on and off. Add, Remove, and Disable change the particle count live. The Lennard-Jones Constant and Power sliders shape the force curve; Desired Separation sets the target spacing.
     """.trimIndent()
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -48,24 +59,14 @@ class ParticleFormationActivity : AppCompatActivity() {
     }
 
     private fun setupTabs() {
-        val tabLayout = findViewById<TabLayout>(R.id.tabLayout)
-        val interfaceContainer = findViewById<View>(R.id.interfaceContainer)
-        val infoContainer = findViewById<View>(R.id.infoContainer)
+        findViewById<android.widget.TextView>(R.id.howToText).text = howToText
         findViewById<android.widget.TextView>(R.id.infoText).text = infoText
-
-        tabLayout.addOnTabSelectedListener(object : TabLayout.OnTabSelectedListener {
-            override fun onTabSelected(tab: TabLayout.Tab) {
-                if (tab.position == 0) {
-                    interfaceContainer.visibility = View.VISIBLE
-                    infoContainer.visibility = View.GONE
-                } else {
-                    interfaceContainer.visibility = View.GONE
-                    infoContainer.visibility = View.VISIBLE
-                }
-            }
-            override fun onTabUnselected(tab: TabLayout.Tab) {}
-            override fun onTabReselected(tab: TabLayout.Tab) {}
-        })
+        SimTabs.setup(
+            findViewById<TabLayout>(R.id.tabLayout),
+            findViewById<View>(R.id.interfaceContainer),
+            findViewById<View>(R.id.howToContainer),
+            findViewById<View>(R.id.infoContainer)
+        )
     }
 
     private fun setupControls() {

@@ -8,6 +8,7 @@ import com.google.android.material.slider.Slider
 import com.google.android.material.tabs.TabLayout
 import com.example.combinedsimulations.R
 import com.example.combinedsimulations.ui.ButtonRows
+import com.example.combinedsimulations.ui.SimTabs
 import kotlinx.coroutines.*
 
 class PerfectFormationActivity : AppCompatActivity() {
@@ -15,6 +16,20 @@ class PerfectFormationActivity : AppCompatActivity() {
     private lateinit var simulation: ParticleSimulation
     private var simulationJob: Job? = null
 
+    // Shown on the "How To" tab. One short paragraph per sentence so it can be skimmed.
+    private val howToText = """
+        Tap Setup, then Start.
+
+        Number of Particles only takes effect on the next Setup; to grow the swarm mid-run instead, use One is Born, which clones a random existing particle nearby.
+
+        Toggle Formation switches between triangular and square target lattices - watch how the system tears apart and self-repairs.
+
+        Clear removes the accumulated red center-of-mass trail.
+
+        The red dot marks the center of mass; if linear momentum is truly conserved, it should barely move.
+    """.trimIndent()
+
+    // Shown on the "Info" tab: what the model is and how it works.
     private val infoText = """
         WHAT IS IT?
 
@@ -23,10 +38,6 @@ class PerfectFormationActivity : AppCompatActivity() {
         HOW IT WORKS
 
         Each particle is given a fixed (m, n) address at creation, indicating where it should ideally sit relative to its neighbors, and all particles are assumed to share a common compass heading - a global coordinate frame the other formation models don't require. The force law is deliberately modified to break Newton's third law by a small degree: rather than reacting with pure equal-and-opposite forces, a particle pulls harder on a neighbor that is out of place relative to its ideal address. This is intentional - physicomimetics is meant to "mimic" physics for the sake of performance, not copy it exactly. One consequence: linear momentum is still conserved, but angular momentum is not conserved for triangular lattices.
-
-        HOW TO USE IT
-
-        Tap Setup Agents, then Move Agents. Number of Particles only takes effect on the next Setup Agents; to grow the swarm mid-run instead, use One is Born, which clones a random existing particle nearby. Toggle Formation switches between triangular and square target lattices - watch how the system tears apart and self-repairs. Clear removes the accumulated red center-of-mass trail. The red dot marks the center of mass; if linear momentum is truly conserved, it should barely move.
     """.trimIndent()
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -43,24 +54,14 @@ class PerfectFormationActivity : AppCompatActivity() {
     }
 
     private fun setupTabs() {
-        val tabLayout = findViewById<TabLayout>(R.id.tabLayout)
-        val interfaceContainer = findViewById<View>(R.id.interfaceContainer)
-        val infoContainer = findViewById<View>(R.id.infoContainer)
+        findViewById<android.widget.TextView>(R.id.howToText).text = howToText
         findViewById<android.widget.TextView>(R.id.infoText).text = infoText
-
-        tabLayout.addOnTabSelectedListener(object : TabLayout.OnTabSelectedListener {
-            override fun onTabSelected(tab: TabLayout.Tab) {
-                if (tab.position == 0) {
-                    interfaceContainer.visibility = View.VISIBLE
-                    infoContainer.visibility = View.GONE
-                } else {
-                    interfaceContainer.visibility = View.GONE
-                    infoContainer.visibility = View.VISIBLE
-                }
-            }
-            override fun onTabUnselected(tab: TabLayout.Tab) {}
-            override fun onTabReselected(tab: TabLayout.Tab) {}
-        })
+        SimTabs.setup(
+            findViewById<TabLayout>(R.id.tabLayout),
+            findViewById<View>(R.id.interfaceContainer),
+            findViewById<View>(R.id.howToContainer),
+            findViewById<View>(R.id.infoContainer)
+        )
     }
 
     private fun setupControls() {

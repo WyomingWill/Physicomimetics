@@ -8,6 +8,7 @@ import com.google.android.material.slider.Slider
 import com.google.android.material.tabs.TabLayout
 import com.example.combinedsimulations.R
 import com.example.combinedsimulations.ui.ButtonRows
+import com.example.combinedsimulations.ui.SimTabs
 import kotlinx.coroutines.*
 
 class KineticTheoryActivity : AppCompatActivity() {
@@ -18,6 +19,18 @@ class KineticTheoryActivity : AppCompatActivity() {
 
     private var Delay = 16
 
+    // Shown on the "How To" tab. One short paragraph per sentence so it can be skimmed.
+    private val howToText = """
+        Tap Setup Agents, then Move Agents.
+
+        Wall Velocity controls how fast the two walls move; Temperature controls how much random kinetic energy is present.
+
+        The Speed slider controls how many milliseconds pass between simulation steps (lower is faster).
+
+        The histogram shows the velocity profile across the corridor.
+    """.trimIndent()
+
+    // Shown on the "Info" tab: what the model is and how it works.
     private val infoText = """
         WHAT IS IT?
 
@@ -26,10 +39,6 @@ class KineticTheoryActivity : AppCompatActivity() {
         HOW IT WORKS
 
         When two particles get close, they undergo a randomized collision that conserves total momentum and speed. Two walls (drawn as red and yellow zones) inject velocity in opposite directions, driving a sweeping flow through the corridor - similar to fluid trapped between two surfaces sliding past each other.
-
-        HOW TO USE IT
-
-        Tap Setup Agents, then Move Agents. Wall Velocity controls how fast the two walls move; Temperature controls how much random kinetic energy is present. The Speed slider controls how many milliseconds pass between simulation steps (lower is faster). The histogram shows the velocity profile across the corridor.
     """.trimIndent()
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -48,24 +57,14 @@ class KineticTheoryActivity : AppCompatActivity() {
     }
 
     private fun setupTabs() {
-        val tabLayout = findViewById<TabLayout>(R.id.tabLayout)
-        val interfaceContainer = findViewById<View>(R.id.interfaceContainer)
-        val infoContainer = findViewById<View>(R.id.infoContainer)
+        findViewById<android.widget.TextView>(R.id.howToText).text = howToText
         findViewById<android.widget.TextView>(R.id.infoText).text = infoText
-
-        tabLayout.addOnTabSelectedListener(object : TabLayout.OnTabSelectedListener {
-            override fun onTabSelected(tab: TabLayout.Tab) {
-                if (tab.position == 0) {
-                    interfaceContainer.visibility = View.VISIBLE
-                    infoContainer.visibility = View.GONE
-                } else {
-                    interfaceContainer.visibility = View.GONE
-                    infoContainer.visibility = View.VISIBLE
-                }
-            }
-            override fun onTabUnselected(tab: TabLayout.Tab) {}
-            override fun onTabReselected(tab: TabLayout.Tab) {}
-        })
+        SimTabs.setup(
+            findViewById<TabLayout>(R.id.tabLayout),
+            findViewById<View>(R.id.interfaceContainer),
+            findViewById<View>(R.id.howToContainer),
+            findViewById<View>(R.id.infoContainer)
+        )
     }
 
     private fun setupControls() {

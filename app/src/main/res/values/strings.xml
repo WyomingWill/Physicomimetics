@@ -8,7 +8,7 @@
     -->
 
     <!-- Main menu: the line under the Swarm Simulations title, and the button below it. -->
-    <string name="menu_reminder">Pick a simulation, press Setup, then Start. Each one has an Info tab that explains it.</string>
+    <string name="menu_reminder">Pick a simulation, press Setup, then Start. Each one has a How To tab.</string>
     <string name="menu_about_button">About / How to use</string>
 
     <!-- Welcome card 1 -->
@@ -21,7 +21,7 @@
 
     <!-- Welcome card 3 -->
     <string name="welcome_title_3">Touch the arena</string>
-    <string name="welcome_body_3">In several simulations you can touch the arena itself. Tap to place obstacles in the formation simulations, to move the optimum in Artificial Physics Optimization, or to place the chemical source and the swarm in Chemical Plume Tracing.\n\nEvery simulation has an Info tab at the top of the screen. It explains the model and how to use it.\n\nYou can open these cards again from About / How to use on the main menu.</string>
+    <string name="welcome_body_3">In several simulations you can touch the arena itself. Tap to place obstacles in the formation simulations, to move the optimum in Artificial Physics Optimization, or to place the chemical source and the swarm in Chemical Plume Tracing.\n\nEvery simulation has two more tabs at the top of the screen. How To tells you which buttons to press and what touching the arena does. Info explains the model behind it.\n\nYou can open these cards again from About / How to use on the main menu.</string>
 
     <!-- Welcome card buttons -->
     <string name="welcome_skip">Skip</string>
