@@ -18,6 +18,7 @@ class SimulationView @JvmOverloads constructor(
 
     private val whitePaint = Paint().apply { color = Color.WHITE; style = Paint.Style.FILL; isAntiAlias = true }
     private val yellowPaint = Paint().apply { color = Color.YELLOW; style = Paint.Style.FILL; isAntiAlias = true }
+    private val trailPaint = Paint().apply { color = Color.RED; style = Paint.Style.FILL; isAntiAlias = true }
     private val backgroundPaint = Paint().apply { color = Color.BLACK; style = Paint.Style.FILL }
     private val stats = StatsOverlay(context)
 
@@ -51,6 +52,14 @@ class SimulationView @JvmOverloads constructor(
         canvas.drawRect(0f, 0f, width.toFloat(), height.toFloat(), backgroundPaint)
 
         val sim = simulation ?: return
+
+        // Red trail of the center of mass: the core visualization of this model. If
+        // linear momentum is conserved the trail stays a single spot; when it is not,
+        // the trail shows the drift. Drawn first so the particles stay on top. The
+        // Clear button empties it (ParticleSimulation.clearTrail).
+        for ((tx, ty) in sim.comTrail) {
+            canvas.drawCircle(tx * scaleX + offsetX, -ty * scaleY + offsetY, 3f, trailPaint)
+        }
 
         for (particle in sim.getParticles()) {
             val x = particle.x * scaleX + offsetX

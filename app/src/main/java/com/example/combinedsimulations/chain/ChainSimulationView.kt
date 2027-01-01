@@ -20,6 +20,7 @@ class ChainSimulationView @JvmOverloads constructor(
     private val whitePaint = Paint().apply { color = Color.WHITE; style = Paint.Style.FILL; isAntiAlias = true }
     private val obstaclePaint = Paint().apply { color = Color.GREEN; style = Paint.Style.FILL; isAntiAlias = true }
     private val initialComPaint = Paint().apply { color = Color.YELLOW; style = Paint.Style.FILL; isAntiAlias = true }
+    private val comPaint = Paint().apply { color = Color.RED; style = Paint.Style.FILL; isAntiAlias = true }
     private val backgroundPaint = Paint().apply { color = Color.BLACK; style = Paint.Style.FILL }
     private val stats = StatsOverlay(context)
 
@@ -77,6 +78,16 @@ class ChainSimulationView @JvmOverloads constructor(
             val x = particle.x * scaleX + offsetX
             val y = particle.y * scaleY + offsetY
             canvas.drawCircle(x, y, 3f, whitePaint)
+        }
+
+        // Small red dot: the current center of mass. This model deliberately breaks
+        // Newton's third law, so the dot drifts away from the large yellow circle
+        // (the starting center of mass); the Info tab explains why. Drawn last so it
+        // is not hidden under the particles.
+        if (sim.getParticles().isNotEmpty()) {
+            val comX = sim.centerOfMassX * scaleX + offsetX
+            val comY = sim.centerOfMassY * scaleY + offsetY
+            canvas.drawCircle(comX, comY, 6f, comPaint)
         }
 
         stats.draw(
