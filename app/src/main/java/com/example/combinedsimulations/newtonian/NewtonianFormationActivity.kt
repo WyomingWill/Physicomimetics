@@ -24,7 +24,7 @@ class NewtonianFormationActivity : AppCompatActivity() {
 
         Touch the screen to place obstacles.
 
-        Formation switches between triangular and square lattices; Goal turns a pull toward a fixed point on and off.
+        Formation switches between triangular and square lattices; Goal turns the attractive force on and off.
 
         Add, Remove, and Disable adjust particle count live.
     """.trimIndent()
@@ -33,11 +33,11 @@ class NewtonianFormationActivity : AppCompatActivity() {
     private val infoText = """
         WHAT IS IT?
 
-        Like Lennard-Jones Formations, but particles self-organize using a "split Newtonian" force law - attractive when farther than the desired separation, repulsive when closer, following an inverse-square relationship similar to gravity.
+        Multiple particles self-organize into a triangular or square lattice using a "split Newtonian" force law - attractive when farther than the desired separation, repulsive when closer, following an inverse-square relationship similar to gravity.
 
         HOW IT WORKS
 
-        The Gravitational Constant, Power, and Force Maximum sliders control the strength and shape of the force. A phase-transition threshold (shown on screen as "G Phase Transition") indicates roughly how strong the force needs to be to form a stable lattice at the current settings.
+        Each particle senses nearby neighbors and computes a force based on their distance. The Gravitational Constant, Power, and Force Maximum sliders control the strength and shape of the force. A phase-transition threshold (shown on screen as "G Phase Transition") indicates roughly how strong the force needs to be to form a stable lattice at the current settings. An optional goal force pulls the whole formation toward a fixed point, and green obstacles repel the particles.
     """.trimIndent()
 
     override fun onCreate(savedInstanceState: Bundle?) {
