@@ -6,7 +6,9 @@ import android.graphics.Color
 import android.graphics.Paint
 import android.util.AttributeSet
 import android.view.View
+import android.view.MotionEvent
 import com.example.combinedsimulations.ui.StatsOverlay
+import com.example.combinedsimulations.ui.TouchHint
 import kotlin.math.min
 
 class ChainSimulationView @JvmOverloads constructor(
@@ -23,6 +25,7 @@ class ChainSimulationView @JvmOverloads constructor(
     private val comPaint = Paint().apply { color = Color.RED; style = Paint.Style.FILL; isAntiAlias = true }
     private val backgroundPaint = Paint().apply { color = Color.BLACK; style = Paint.Style.FILL }
     private val stats = StatsOverlay(context)
+    private val touchHint = TouchHint(this)
 
     private var scaleX = 1f
     private var scaleY = 1f
@@ -39,6 +42,13 @@ class ChainSimulationView @JvmOverloads constructor(
             val simY = (screenY - offsetY) / scaleY
             sim.addObstacle(simX, simY)
         }
+    }
+
+    /** Any touch on the canvas removes the "tap here" hint. Runs before the Activity's
+     *  own touch listener and does not interfere with it. */
+    override fun dispatchTouchEvent(event: MotionEvent): Boolean {
+        if (event.actionMasked == MotionEvent.ACTION_DOWN) touchHint.dismiss()
+        return super.dispatchTouchEvent(event)
     }
 
     override fun onSizeChanged(w: Int, h: Int, oldw: Int, oldh: Int) {
@@ -96,5 +106,6 @@ class ChainSimulationView @JvmOverloads constructor(
             "Obstacles: " + sim.getObstacles().size,
             String.format("Max Distance: %.1f", sim.maxDistance)
         )
+        touchHint.draw(canvas, "Tap here to place an obstacle")
     }
 }
