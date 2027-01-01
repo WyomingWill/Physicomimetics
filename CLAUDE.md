@@ -52,8 +52,16 @@ continuous days** before applying for production.
      (`welcome_*`, `menu_*`): the owner may still want to reword it. Swiping is a fling
      gesture with a fade, deliberately not ViewPager2 (no new dependency). Card 3
      lists what touch does; update it if the touch-hint answers below change that.
-   - **Info tabs:** move the how-to-use / touch instructions to the **top** of each
-     Info tab, before the explanation of the model.
+   - **How To tab: DONE in code (PR `v1.1-how-to-tab`, 2027-01-01), awaiting the
+     owner's test.** Testers said nobody reads to the bottom of the Info tab, so the
+     "HOW TO USE IT" section of every simulation moved to its own middle tab titled
+     "How To" (the owner suggested "Run it" and asked for a better idea; he may still
+     rename it). See "App-wide conventions". While moving the text, three mismatches
+     with the real button names were corrected (`perfect` said Setup Agents / Move
+     Agents; `newtonian` and `particle` said Toggle Formation / Toggle Goal).
+   - **Main menu rotates: DONE in the same PR.** `MainMenuActivity` was
+     `sensorPortrait`; the owner wants the menu to keep the orientation the device is
+     held in when leaving a simulation, so it is now `fullSensor` like every other screen.
    - **Canvas hint:** for simulations that use touch, draw a semi-transparent hint
      inside the SimulationView (e.g. "Tap to place the goal") that disappears on first
      touch or after a few seconds. No new layout space: the screens are already crowded,
@@ -137,7 +145,7 @@ Every module (both pre-existing and newly-ported) follows this structure:
 - `<name>/<Name>Simulation.kt` — pure physics/state, no Android dependencies where avoidable
 - `<name>/<Name>SimulationView.kt` — `View` subclass, `onSizeChanged` + `onDraw`
 - `<name>/<Name>Activity.kt` — `AppCompatActivity`, wires sliders/buttons, tab switching, drives the simulation loop
-- `res/layout/activity_<name>.xml` — `TabLayout` (sim-name tab + Info tab), sliders, buttons
+- `res/layout/activity_<name>.xml` — `TabLayout` (sim-name tab + How To tab + Info tab), sliders, buttons
 
 New modules should copy this pattern from the most recently added sibling (`chain/` or
 `honeycomb/`) rather than the older pre-existing ones, since the newer ones reflect all
@@ -145,7 +153,7 @@ the app-wide conventions below from the start.
 
 ## App-wide conventions (established iteratively — apply these to any new module)
 
-- **No native ActionBar.** `AppTheme` in `themes.xml` extends `Theme.MaterialComponents.DayNight.NoActionBar`. Each screen's own name lives in its TabLayout's first tab (`android:text`), not a banner. Rename a simulation → update the tab text, the menu button text, *and* `AndroidManifest.xml`'s `android:label` for that activity, all three, plus check the Info tab's own prose for self-references (grep for the old name — cross-references between modules' Info text are easy to miss).
+- **No native ActionBar.** `AppTheme` in `themes.xml` extends `Theme.MaterialComponents.DayNight.NoActionBar`. Each screen's own name lives in its TabLayout's first tab (`android:text`), not a banner. Every simulation screen has three tabs: the simulation, **How To** (`howToContainer`/`howToText`, filled from the Activity's `howToText`: how to use it, one short paragraph per sentence) and **Info** (`infoContainer`/`infoText`, from `infoText`: WHAT IS IT? / HOW IT WORKS only). `ui/SimTabs.setup(tabLayout, pane0, pane1, pane2)` does the switching and gives the first tab half the width so long names are not cut off. Keep button names in the How To text identical to the real button labels. Rename a simulation → update the tab text, the menu button text, *and* `AndroidManifest.xml`'s `android:label` for that activity, all three, plus check the How To and Info tabs' own prose for self-references (grep for the old name — cross-references between modules' Info text are easy to miss).
 - **No momentum displays.** No `Lmx`/`Lmy`/`Angular momentum` readouts anywhere on screen. Underlying computation can still exist (e.g. `ChainSimulation`/`HoneycombSimulation` compute it faithfully, just never draw it) if a faithful port calls for it — "compute but don't display" is the pattern, confirmed acceptable.
 - **"Ticks per Update" slider**, range 1–50, default 1, on every module with a continuous run loop (`apo`, `dinos`, `chain`, `honeycomb`, `fluxotaxis`). Pattern: `repeat(ticksPerUpdate) { simulation.update() }` then `invalidate()`, fixed `delay(16)` — not a variable delay based on desired steps/sec.
 - **"Obstacle Size"**, never "Obstacle Force", in any user-facing label (internal field/variable names can stay whatever they were).

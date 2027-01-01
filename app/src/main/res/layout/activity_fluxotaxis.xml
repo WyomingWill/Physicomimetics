@@ -25,6 +25,11 @@
         <com.google.android.material.tabs.TabItem
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:text="How To" />
+
+        <com.google.android.material.tabs.TabItem
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
             android:text="Info" />
 
     </com.google.android.material.tabs.TabLayout>
@@ -178,6 +183,25 @@
             </ScrollView>
 
         </com.example.combinedsimulations.ui.SimulationPaneLayout>
+
+        <!-- How To tab: how to use this simulation. Text is set from the Activity. -->
+        <ScrollView
+            android:id="@+id/howToContainer"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:visibility="gone"
+            android:background="#212121"
+            android:padding="16dp">
+
+            <TextView
+                android:id="@+id/howToText"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textColor="#FFFFFF"
+                android:textSize="16sp"
+                android:lineSpacingExtra="4dp" />
+
+        </ScrollView>
 
         <ScrollView
             android:id="@+id/infoContainer"

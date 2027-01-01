@@ -6,6 +6,7 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.lifecycleScope
 import com.example.combinedsimulations.R
 import com.example.combinedsimulations.ui.ButtonRows
+import com.example.combinedsimulations.ui.SimTabs
 import com.google.android.material.slider.Slider
 import com.google.android.material.tabs.TabLayout
 import kotlinx.coroutines.*
@@ -17,6 +18,18 @@ class HoneycombActivity : AppCompatActivity() {
     private var ticksPerUpdate = 1
 
     // Condensed from honeycomb.nlogo's own Info tab (William M. Spears, 2011).
+    // Shown on the "How To" tab. One short paragraph per sentence so it can be skimmed.
+    private val howToText = """
+        Tap Setup, then Start.
+
+        Green edges get traced between properly-spaced honeycomb neighbors periodically once the lattice has had time to settle -- Clear erases them.
+
+        Desired Separation controls the target spacing; try changing it while the simulation is running, both slowly and abruptly.
+
+        Ticks per Update lets you run several simulation steps per screen update, since it can be slow at high particle counts.
+    """.trimIndent()
+
+    // Shown on the "Info" tab: what the model is and how it works.
     private val infoText = """
         WHAT IS IT?
 
@@ -29,10 +42,6 @@ class HoneycombActivity : AppCompatActivity() {
         Each particle also continuously and independently oscillates between this honeycomb scaling and a square-lattice scaling. The square lattice is a stable but undesired arrangement (a "potential well"); this constant perturbation is what keeps particles from settling into it, so the larger, more useful honeycomb lattice ends up dominating.
 
         This model has been deliberately simplified (fixed force parameters, no momentum tracking) so it stays fast with up to 200 particles.
-
-        HOW TO USE IT
-
-        Tap Setup, then Start. Green edges get traced between properly-spaced honeycomb neighbors periodically once the lattice has had time to settle -- Clear erases them. Desired Separation controls the target spacing; try changing it while the simulation is running, both slowly and abruptly. Ticks per Update lets you run several simulation steps per screen update, since it can be slow at high particle counts.
     """.trimIndent()
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -49,24 +58,14 @@ class HoneycombActivity : AppCompatActivity() {
     }
 
     private fun setupTabs() {
-        val tabLayout = findViewById<TabLayout>(R.id.tabLayout)
-        val interfaceContainer = findViewById<View>(R.id.interfaceContainer)
-        val infoContainer = findViewById<View>(R.id.infoContainer)
+        findViewById<android.widget.TextView>(R.id.howToText).text = howToText
         findViewById<android.widget.TextView>(R.id.infoText).text = infoText
-
-        tabLayout.addOnTabSelectedListener(object : TabLayout.OnTabSelectedListener {
-            override fun onTabSelected(tab: TabLayout.Tab) {
-                if (tab.position == 0) {
-                    interfaceContainer.visibility = View.VISIBLE
-                    infoContainer.visibility = View.GONE
-                } else {
-                    interfaceContainer.visibility = View.GONE
-                    infoContainer.visibility = View.VISIBLE
-                }
-            }
-            override fun onTabUnselected(tab: TabLayout.Tab) {}
-            override fun onTabReselected(tab: TabLayout.Tab) {}
-        })
+        SimTabs.setup(
+            findViewById<TabLayout>(R.id.tabLayout),
+            findViewById<View>(R.id.interfaceContainer),
+            findViewById<View>(R.id.howToContainer),
+            findViewById<View>(R.id.infoContainer)
+        )
     }
 
     private fun setupControls() {

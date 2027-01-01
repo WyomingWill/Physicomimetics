@@ -8,6 +8,7 @@ import com.google.android.material.slider.Slider
 import com.google.android.material.tabs.TabLayout
 import com.example.combinedsimulations.R
 import com.example.combinedsimulations.ui.ButtonRows
+import com.example.combinedsimulations.ui.SimTabs
 import com.example.combinedsimulations.ui.SimulationPaneLayout
 import kotlinx.coroutines.*
 
@@ -19,6 +20,16 @@ class UniformCoverageActivity : AppCompatActivity() {
 
     private var Delay = 33
 
+    // Shown on the "How To" tab. One short paragraph per sentence so it can be skimmed.
+    private val howToText = """
+        Tap Setup Agents, then Move Agents.
+
+        The histogram below shows how evenly each of the nine regions has been visited - the colored bars should approach the yellow dashed "ideal" line over time.
+
+        Mean Free Path Length controls how far an agent travels before turning; Delay controls simulation speed (lower is faster).
+    """.trimIndent()
+
+    // Shown on the "Info" tab: what the model is and how it works.
     private val infoText = """
         WHAT IS IT?
 
@@ -27,10 +38,6 @@ class UniformCoverageActivity : AppCompatActivity() {
         HOW IT WORKS
 
         Each agent moves forward until it senses a wall, another agent nearby, or has traveled its Mean Free Path Length, at which point it turns to a new random heading. Limiting how far an agent travels before turning, rather than letting it cross the whole region, produces much more even coverage of all nine regions of the square.
-
-        HOW TO USE IT
-
-        Tap Setup Agents, then Move Agents. The histogram below shows how evenly each of the nine regions has been visited - the colored bars should approach the yellow dashed "ideal" line over time. Mean Free Path Length controls how far an agent travels before turning; Delay controls simulation speed (lower is faster).
     """.trimIndent()
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -51,24 +58,14 @@ class UniformCoverageActivity : AppCompatActivity() {
     }
 
     private fun setupTabs() {
-        val tabLayout = findViewById<TabLayout>(R.id.tabLayout)
-        val interfaceContainer = findViewById<View>(R.id.interfaceContainer)
-        val infoContainer = findViewById<View>(R.id.infoContainer)
+        findViewById<android.widget.TextView>(R.id.howToText).text = howToText
         findViewById<android.widget.TextView>(R.id.infoText).text = infoText
-
-        tabLayout.addOnTabSelectedListener(object : TabLayout.OnTabSelectedListener {
-            override fun onTabSelected(tab: TabLayout.Tab) {
-                if (tab.position == 0) {
-                    interfaceContainer.visibility = View.VISIBLE
-                    infoContainer.visibility = View.GONE
-                } else {
-                    interfaceContainer.visibility = View.GONE
-                    infoContainer.visibility = View.VISIBLE
-                }
-            }
-            override fun onTabUnselected(tab: TabLayout.Tab) {}
-            override fun onTabReselected(tab: TabLayout.Tab) {}
-        })
+        SimTabs.setup(
+            findViewById<TabLayout>(R.id.tabLayout),
+            findViewById<View>(R.id.interfaceContainer),
+            findViewById<View>(R.id.howToContainer),
+            findViewById<View>(R.id.infoContainer)
+        )
     }
 
     private fun setupControls() {

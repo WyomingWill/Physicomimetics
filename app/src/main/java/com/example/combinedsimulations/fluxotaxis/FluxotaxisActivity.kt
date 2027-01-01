@@ -9,6 +9,7 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.lifecycleScope
 import com.example.combinedsimulations.R
 import com.example.combinedsimulations.ui.ButtonRows
+import com.example.combinedsimulations.ui.SimTabs
 import com.example.combinedsimulations.ui.SimulationPaneLayout
 import com.example.combinedsimulations.fluxotaxis.sim.CptAlgorithm
 import com.example.combinedsimulations.fluxotaxis.sim.Scenario
@@ -45,6 +46,22 @@ class FluxotaxisActivity : AppCompatActivity() {
         WindPreset("From the South", 0.05, -0.77),
     )
 
+    // Shown on the "How To" tab. One short paragraph per sentence so it can be skimmed.
+    private val howToText = """
+        Tap the map to place the plume's emitter, then tap again to place the swarm's starting point -- the run starts automatically on that second tap.
+
+        Dimension/Obstacles/Obstacle size control the randomly generated building layout (buildings may overlap freely, but non-overlapping ones are always spaced wide enough for two robots to pass through side by side).
+
+        The wind direction spinner and Turbulence speed slider control the plume's mean wind and how fast its turbulence evolves (1 matches the original's own turbulence rate; higher values make it visibly swing within seconds instead of tens of seconds).
+
+        Show wind vectors overlays the live wind field as arrows; 1:1 keeps their length/angle proportional between axes rather than exaggerating whichever axis is naturally smaller.
+
+        Log color scale compresses the plume's density range so its fainter edges stay visible instead of only the hottest core showing color.
+
+        Pick a search algorithm from the spinner, toggle Casting to enable/disable the sweep behavior everywhere it's used, and use Reset Swarm or New Scenario to start over without leaving the screen.
+    """.trimIndent()
+
+    // Shown on the "Info" tab: what the model is and how it works.
     private val infoText = """
         WHAT IS IT?
 
@@ -53,10 +70,6 @@ class FluxotaxisActivity : AppCompatActivity() {
         HOW IT WORKS
 
         Every simulated agent keeps its neighbors within sensor range, using the physicomimetics lattice force from the other formation models here to hold a loose grid spacing as it moves. Fluxotaxis compares each pair of neighboring readings (wind speed and direction, chemical concentration) to compute an asymmetric in/out flux, then steers toward whichever neighbor shows the strongest inflow or outflow signal. Chemotaxis and Anemotaxis are simpler alternatives (follow the concentration gradient directly, or fly upwind whenever both wind and concentration clear their sensor thresholds); Casting is a boustrophedon sweep -- straight lines that flip direction at a wall or the map edge, spreading the whole connected swarm's turn through the group at once -- used standalone or as every other strategy's fallback when it has no usable signal.
-
-        HOW TO USE IT
-
-        Tap the map to place the plume's emitter, then tap again to place the swarm's starting point -- the run starts automatically on that second tap. Dimension/Obstacles/Obstacle size control the randomly generated building layout (buildings may overlap freely, but non-overlapping ones are always spaced wide enough for two robots to pass through side by side). The wind direction spinner and Turbulence speed slider control the plume's mean wind and how fast its turbulence evolves (1 matches the original's own turbulence rate; higher values make it visibly swing within seconds instead of tens of seconds). Show wind vectors overlays the live wind field as arrows; 1:1 keeps their length/angle proportional between axes rather than exaggerating whichever axis is naturally smaller. Log color scale compresses the plume's density range so its fainter edges stay visible instead of only the hottest core showing color. Pick a search algorithm from the spinner, toggle Casting to enable/disable the sweep behavior everywhere it's used, and use Reset Swarm or New Scenario to start over without leaving the screen.
     """.trimIndent()
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -78,24 +91,14 @@ class FluxotaxisActivity : AppCompatActivity() {
     }
 
     private fun setupTabs() {
-        val tabLayout = findViewById<TabLayout>(R.id.tabLayout)
-        val interfaceContainer = findViewById<View>(R.id.interfaceContainer)
-        val infoContainer = findViewById<View>(R.id.infoContainer)
+        findViewById<android.widget.TextView>(R.id.howToText).text = howToText
         findViewById<android.widget.TextView>(R.id.infoText).text = infoText
-
-        tabLayout.addOnTabSelectedListener(object : TabLayout.OnTabSelectedListener {
-            override fun onTabSelected(tab: TabLayout.Tab) {
-                if (tab.position == 0) {
-                    interfaceContainer.visibility = View.VISIBLE
-                    infoContainer.visibility = View.GONE
-                } else {
-                    interfaceContainer.visibility = View.GONE
-                    infoContainer.visibility = View.VISIBLE
-                }
-            }
-            override fun onTabUnselected(tab: TabLayout.Tab) {}
-            override fun onTabReselected(tab: TabLayout.Tab) {}
-        })
+        SimTabs.setup(
+            findViewById<TabLayout>(R.id.tabLayout),
+            findViewById<View>(R.id.interfaceContainer),
+            findViewById<View>(R.id.howToContainer),
+            findViewById<View>(R.id.infoContainer)
+        )
     }
 
     private fun setupTouch() {

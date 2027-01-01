@@ -7,6 +7,7 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.lifecycleScope
 import com.example.combinedsimulations.R
 import com.example.combinedsimulations.ui.ButtonRows
+import com.example.combinedsimulations.ui.SimTabs
 import com.google.android.material.slider.Slider
 import com.google.android.material.tabs.TabLayout
 import kotlinx.coroutines.*
@@ -19,6 +20,22 @@ class ChainFormationActivity : AppCompatActivity() {
 
     // Condensed from formation_chain.nlogo's own Info tab (William M. Spears and
     // Diana F. Spears, 2011), not written from scratch.
+    // Shown on the "How To" tab. One short paragraph per sentence so it can be skimmed.
+    private val howToText = """
+        Tap Setup, then Start.
+
+        Touch the screen to place obstacles (shown as green disks); Obstacle Size controls their size.
+
+        One is Born adds a particle near an existing one; Kill One removes a random particle (never the last).
+
+        Major Axis and Minor Axis shape the ellipse -- try changing Minor Axis while a chain is forming to see how the width of the force law affects the result.
+
+        Max Distance (shown on screen) tracks the largest gap ever seen between any two particles, a rough gauge of how straight or curved the chain has become.
+
+        Ticks per Update lets you run several simulation steps per screen update, since it can be slow at high particle counts.
+    """.trimIndent()
+
+    // Shown on the "Info" tab: what the model is and how it works.
     private val infoText = """
         WHAT IS IT?
 
@@ -29,10 +46,6 @@ class ChainFormationActivity : AppCompatActivity() {
         Earlier force laws are "circularly symmetric" -- the same strength regardless of direction. Chains emerge from one simple change: making the force law elliptical instead of circular, with the ellipse's major axis aligned to each particle's own heading. Particles attract freely along their direction of travel but repel strongly to the sides, so instead of spreading into a grid they string out single-file.
 
         This deliberately breaks Newton's third law -- the force is no longer symmetric, so particles don't necessarily experience equal and opposite forces. Linear momentum is therefore not conserved, and the center of mass will drift over time (shown as a small red dot moving away from the large yellow circle, which marks the initial center of mass). That's expected, not a bug: it suffices for some particles to stay near the original cluster, which matters if this chain represents, say, a communication relay whose anchor point needs to stay findable.
-
-        HOW TO USE IT
-
-        Tap Setup, then Start. Touch the screen to place obstacles (shown as green disks); Obstacle Size controls their size. One is Born adds a particle near an existing one; Kill One removes a random particle (never the last). Major Axis and Minor Axis shape the ellipse -- try changing Minor Axis while a chain is forming to see how the width of the force law affects the result. Max Distance (shown on screen) tracks the largest gap ever seen between any two particles, a rough gauge of how straight or curved the chain has become. Ticks per Update lets you run several simulation steps per screen update, since it can be slow at high particle counts.
     """.trimIndent()
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -49,24 +62,14 @@ class ChainFormationActivity : AppCompatActivity() {
     }
 
     private fun setupTabs() {
-        val tabLayout = findViewById<TabLayout>(R.id.tabLayout)
-        val interfaceContainer = findViewById<View>(R.id.interfaceContainer)
-        val infoContainer = findViewById<View>(R.id.infoContainer)
+        findViewById<android.widget.TextView>(R.id.howToText).text = howToText
         findViewById<android.widget.TextView>(R.id.infoText).text = infoText
-
-        tabLayout.addOnTabSelectedListener(object : TabLayout.OnTabSelectedListener {
-            override fun onTabSelected(tab: TabLayout.Tab) {
-                if (tab.position == 0) {
-                    interfaceContainer.visibility = View.VISIBLE
-                    infoContainer.visibility = View.GONE
-                } else {
-                    interfaceContainer.visibility = View.GONE
-                    infoContainer.visibility = View.VISIBLE
-                }
-            }
-            override fun onTabUnselected(tab: TabLayout.Tab) {}
-            override fun onTabReselected(tab: TabLayout.Tab) {}
-        })
+        SimTabs.setup(
+            findViewById<TabLayout>(R.id.tabLayout),
+            findViewById<View>(R.id.interfaceContainer),
+            findViewById<View>(R.id.howToContainer),
+            findViewById<View>(R.id.infoContainer)
+        )
     }
 
     private fun setupControls() {

@@ -9,6 +9,7 @@ import com.google.android.material.slider.Slider
 import com.google.android.material.tabs.TabLayout
 import com.example.combinedsimulations.R
 import com.example.combinedsimulations.ui.ButtonRows
+import com.example.combinedsimulations.ui.SimTabs
 import kotlinx.coroutines.*
 
 class ApoActivity : AppCompatActivity() {
@@ -17,6 +18,20 @@ class ApoActivity : AppCompatActivity() {
     private var simulationJob: Job? = null
     private var ticksPerUpdate = 1
 
+    // Shown on the "How To" tab. One short paragraph per sentence so it can be skimmed.
+    private val howToText = """
+        Tap Setup, then Move Robots.
+
+        Touch anywhere on the landscape to move the optimum to that location.
+
+        Noise controls how unreliable each fitness reading is; Zoom In reveals finer structure in the landscape (Reset Zoom returns to normal).
+
+        Ticks per Update lets you run several simulation steps per screen update, since it can be slow at high robot counts.
+
+        Distance to Optimum, shown on screen, tracks how close the formation's center of mass currently is to the true optimum.
+    """.trimIndent()
+
+    // Shown on the "Info" tab: what the model is and how it works.
     private val infoText = """
         WHAT IS IT?
 
@@ -25,10 +40,6 @@ class ApoActivity : AppCompatActivity() {
         HOW IT WORKS
 
         Each pair of neighboring robots compares its own (noisy) fitness reading to its neighbor's. Whichever robot senses the better value pulls its neighbor toward it - an intentionally lopsided, not-equal-and-opposite force. The yellow-shaded landscape shows the function's value at every point; the blue dot marks the true optimum.
-
-        HOW TO USE IT
-
-        Tap Setup, then Move Robots. Touch anywhere on the landscape to move the optimum to that location. Noise controls how unreliable each fitness reading is; Zoom In reveals finer structure in the landscape (Reset Zoom returns to normal). Ticks per Update lets you run several simulation steps per screen update, since it can be slow at high robot counts. Distance to Optimum, shown on screen, tracks how close the formation's center of mass currently is to the true optimum.
     """.trimIndent()
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -45,24 +56,14 @@ class ApoActivity : AppCompatActivity() {
     }
 
     private fun setupTabs() {
-        val tabLayout = findViewById<TabLayout>(R.id.tabLayout)
-        val interfaceContainer = findViewById<View>(R.id.interfaceContainer)
-        val infoContainer = findViewById<View>(R.id.infoContainer)
+        findViewById<android.widget.TextView>(R.id.howToText).text = howToText
         findViewById<android.widget.TextView>(R.id.infoText).text = infoText
-
-        tabLayout.addOnTabSelectedListener(object : TabLayout.OnTabSelectedListener {
-            override fun onTabSelected(tab: TabLayout.Tab) {
-                if (tab.position == 0) {
-                    interfaceContainer.visibility = View.VISIBLE
-                    infoContainer.visibility = View.GONE
-                } else {
-                    interfaceContainer.visibility = View.GONE
-                    infoContainer.visibility = View.VISIBLE
-                }
-            }
-            override fun onTabUnselected(tab: TabLayout.Tab) {}
-            override fun onTabReselected(tab: TabLayout.Tab) {}
-        })
+        SimTabs.setup(
+            findViewById<TabLayout>(R.id.tabLayout),
+            findViewById<View>(R.id.interfaceContainer),
+            findViewById<View>(R.id.howToContainer),
+            findViewById<View>(R.id.infoContainer)
+        )
     }
 
     private fun setupControls() {
