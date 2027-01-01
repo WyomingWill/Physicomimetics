@@ -98,14 +98,6 @@
                         android:layout_width="match_parent" android:layout_height="wrap_content"
                         android:valueFrom="2" android:valueTo="20" android:value="7" android:stepSize="1" />
 
-                    <!-- Speed is placed high on purpose (owner request): it is a control
-                         nearly every user reaches for, so it must not be buried. -->
-                    <TextView android:id="@+id/labelTicksPerUpdate" android:layout_width="match_parent" android:layout_height="wrap_content"
-                        android:text="Speed: 1x" android:textColor="#FFFFFF" android:layout_marginTop="8dp" />
-                    <com.google.android.material.slider.Slider android:id="@+id/sliderTicksPerUpdate"
-                        android:layout_width="match_parent" android:layout_height="wrap_content"
-                        android:valueFrom="1" android:valueTo="50" android:value="1" android:stepSize="1" />
-
                     <!-- Noise is second on purpose: coping with noisy readings is the point
                          of this algorithm, so it should be the first thing a user tries. -->
                     <TextView android:id="@+id/labelNoise" android:layout_width="match_parent" android:layout_height="wrap_content"
@@ -113,6 +105,14 @@
                     <com.google.android.material.slider.Slider android:id="@+id/sliderNoise"
                         android:layout_width="match_parent" android:layout_height="wrap_content"
                         android:valueFrom="0" android:valueTo="5000000" android:value="0" android:stepSize="100000" />
+
+                    <!-- Speed is placed high on purpose (owner request): it is a control
+                         nearly every user reaches for, so it must not be buried. -->
+                    <TextView android:id="@+id/labelTicksPerUpdate" android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:text="Speed: 1x" android:textColor="#FFFFFF" android:layout_marginTop="8dp" />
+                    <com.google.android.material.slider.Slider android:id="@+id/sliderTicksPerUpdate"
+                        android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:valueFrom="1" android:valueTo="50" android:value="1" android:stepSize="1" />
 
                     <TextView android:id="@+id/labelForceMax" android:layout_width="match_parent" android:layout_height="wrap_content"
                         android:text="Force Maximum: 1.0" android:textColor="#FFFFFF" android:layout_marginTop="8dp" />
