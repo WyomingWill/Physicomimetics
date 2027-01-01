@@ -95,17 +95,20 @@ continuous days** before applying for production.
    - **Main menu rotates: DONE in the same PR.** `MainMenuActivity` was
      `sensorPortrait`; the owner wants the menu to keep the orientation the device is
      held in when leaving a simulation, so it is now `fullSensor` like every other screen.
-   - **Canvas touch hints: DONE in code (PR `v1.1-touch-hints`, 2027-01-01), awaiting
-     the owner's test.** `ui/TouchHint` draws a rounded see-through label near the top
-     of the canvas; no layout space (the owner had rejected a permanent hint line above
-     the buttons). `newtonian`, `particle`, `chain`: "Tap here to place an obstacle";
-     `apo`: "Tap here to move the optimum"; these show for 8 seconds from when the
-     screen opens, then fade, or vanish on the first touch of the canvas, and come back
-     each time the screen is opened. `fluxotaxis`: "Tap the map to place the chemical
-     source" then "Now tap where the swarm should start"; these stay until the tap is
-     made, because nothing happens there without them. The list of what touch does was
-     read from the code; the owner was asked twice to confirm it and then said to go
-     ahead, so treat it as unconfirmed if he reports a missing touch feature.
+   - **Canvas touch hints: DONE in code (PRs `v1.1-touch-hints` and
+     `v1.1-touch-hints-after-setup`, 2027-01-01), awaiting the owner's test.**
+     `ui/TouchHint` draws a rounded see-through label near the top of the canvas; no
+     layout space (the owner had rejected a permanent hint line above the buttons).
+     The first version showed the hint when the screen opened; the owner pointed out
+     that a tap then is wasted, because Setup wipes obstacles (and resets the APO
+     optimum). So the hint now appears **when Setup is pressed**, for 8 seconds or
+     until the first touch, and again on every Setup. Wording: `newtonian`/`particle`
+     "Tap between the blue goal and the particles to place obstacles, then press Goal"
+     (the owner's idea; ", then press Goal" was added by Claude because the goal force
+     is off by default, and is omitted when Goal is already on); `chain` "Tap near the
+     particles to place obstacles"; `apo` "Tap anywhere to move the optimum" (owner's
+     wording). `fluxotaxis` has **no** hint: the owner said the status line at the
+     bottom already says it.
    - **Display fixes: DONE in code (PR `v1.1-display-fixes`, 2026-12-31), awaiting the
      owner's test on phone and tablet.** Tester/owner feedback was: five-button labels
      broke mid-word ("REMO/VE"), the stats text was huge on the tablet and covered the
@@ -204,10 +207,11 @@ the app-wide conventions below from the start.
     "Loading..." line) uses `StatsOverlay.textSizePx(context)` and positions derived
     from the text size.
   - `ui/TouchHint`: the on-canvas "tap here" prompt for views that react to touch.
-    `touchHint.draw(canvas, "Tap here to ...")` last in `onDraw` (after the stats), and
-    `touchHint.dismiss()` from an overridden `dispatchTouchEvent` on ACTION_DOWN, so the
-    Activity's touch listener needs no change. Pass `stayUntilCleared = true` where the
-    tap is a required step (plume). Add one to any new view that handles touch.
+    The view calls `touchHint.draw(canvas, "Tap ...")` last in `onDraw`, exposes
+    `showTouchHint()`, and calls `touchHint.dismiss()` from an overridden
+    `dispatchTouchEvent` on ACTION_DOWN. The Activity calls
+    `simulationView.showTouchHint()` in its Setup click handler: hints appear after
+    Setup, never on open, because Setup wipes whatever was placed before it.
   - `ui/ButtonRows.fitAll(findViewById(android.R.id.content))`: called right after
     `setContentView` in every simulation Activity. After layout it measures each label
     with the device's real font and shrinks the text of a whole button row (not below

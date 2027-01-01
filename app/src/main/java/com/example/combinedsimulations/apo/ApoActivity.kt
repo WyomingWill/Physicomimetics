@@ -73,6 +73,7 @@ class ApoActivity : AppCompatActivity() {
             stopSimulation()
             val count = findViewById<Slider>(R.id.sliderRobots).value.toInt()
             simulation.setup(count)
+            simulationView.showTouchHint()
             simulationView.invalidate()
         }
 

@@ -77,6 +77,7 @@ class ChainFormationActivity : AppCompatActivity() {
             stopSimulation()
             val numParticles = findViewById<Slider>(R.id.sliderParticles).value.toInt()
             simulation.setup(numParticles)
+            simulationView.showTouchHint()
             simulationView.invalidate()
         }
 
