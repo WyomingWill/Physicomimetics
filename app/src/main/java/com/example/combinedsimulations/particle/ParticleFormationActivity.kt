@@ -22,7 +22,7 @@ class ParticleFormationActivity : AppCompatActivity() {
     private val howToText = """
         Tap Setup to create particles, then Start to watch them self-organize.
 
-        Touch the graphics area to place obstacles.
+        Touch the graphics area to place obstacles (shown as green disks); Obstacle Size controls their size.
 
         Formation switches between triangular and square lattices; Goal turns the attractive force on and off.
 

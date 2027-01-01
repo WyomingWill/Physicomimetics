@@ -22,7 +22,7 @@ class NewtonianFormationActivity : AppCompatActivity() {
     private val howToText = """
         Tap Setup, then Start.
 
-        Touch the screen to place obstacles.
+        Touch the screen to place obstacles (shown as green disks); Obstacle Size controls their size.
 
         Formation switches between triangular and square lattices; Goal turns the attractive force on and off.
 
