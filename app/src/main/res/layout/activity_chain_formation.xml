@@ -96,6 +96,14 @@
                         android:layout_width="match_parent" android:layout_height="wrap_content"
                         android:valueFrom="2" android:valueTo="40" android:value="40" android:stepSize="1" />
 
+                    <!-- Speed is placed high on purpose (owner request): it is a control
+                         nearly every user reaches for, so it must not be buried. -->
+                    <TextView android:id="@+id/labelTicksPerUpdate" android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:text="Speed: 1x" android:textColor="#FFFFFF" android:layout_marginTop="8dp" />
+                    <com.google.android.material.slider.Slider android:id="@+id/sliderTicksPerUpdate"
+                        android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:valueFrom="1" android:valueTo="50" android:value="1" android:stepSize="1" />
+
                     <!-- Obstacle Size is second on purpose: it is one of the first things a
                          user wants to try after tapping the canvas to place obstacles. -->
                     <TextView android:id="@+id/labelObstacleForce" android:layout_width="match_parent" android:layout_height="wrap_content"
@@ -145,13 +153,6 @@
                     <com.google.android.material.slider.Slider android:id="@+id/sliderSeparation"
                         android:layout_width="match_parent" android:layout_height="wrap_content"
                         android:valueFrom="5" android:valueTo="15" android:value="15" android:stepSize="1" />
-
-
-                    <TextView android:id="@+id/labelTicksPerUpdate" android:layout_width="match_parent" android:layout_height="wrap_content"
-                        android:text="Speed: 1x" android:textColor="#FFFFFF" android:layout_marginTop="8dp" />
-                    <com.google.android.material.slider.Slider android:id="@+id/sliderTicksPerUpdate"
-                        android:layout_width="match_parent" android:layout_height="wrap_content"
-                        android:valueFrom="1" android:valueTo="50" android:value="1" android:stepSize="1" />
 
                 </LinearLayout>
             </ScrollView>
