@@ -84,20 +84,23 @@ class TouchHint(private val view: View) {
             view.postInvalidateOnAnimation()
         }
 
-        // Wrap the text onto as many lines as the canvas width needs.
+        // A "\n" in the text starts a new line. Each of those parts is then wrapped
+        // onto as many lines as the canvas width needs.
         val maxWidth = view.width - dp(40f)
         lines.clear()
-        var line = ""
-        for (word in text.split(' ')) {
-            val next = if (line.isEmpty()) word else "$line $word"
-            if (line.isNotEmpty() && textPaint.measureText(next) > maxWidth) {
-                lines.add(line)
-                line = word
-            } else {
-                line = next
+        for (part in text.split('\n')) {
+            var line = ""
+            for (word in part.split(' ')) {
+                val next = if (line.isEmpty()) word else "$line $word"
+                if (line.isNotEmpty() && textPaint.measureText(next) > maxWidth) {
+                    lines.add(line)
+                    line = word
+                } else {
+                    line = next
+                }
             }
+            if (line.isNotEmpty()) lines.add(line)
         }
-        if (line.isNotEmpty()) lines.add(line)
 
         var widest = 0f
         for (line in lines) {

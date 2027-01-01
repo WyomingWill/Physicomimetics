@@ -111,12 +111,13 @@ class SimulationView @JvmOverloads constructor(
             String.format("Abandon Goal Force: %.2f", sim.getAbandonGoalForce())
         )
         // After Setup the blue goal is on the left and the particles on the right.
-        // Obstacles only matter once the goal is pulling the formation across, so the
-        // hint also says to press Goal, unless it is already on.
+        // Obstacles only matter once the formation is running and the goal is pulling
+        // it across, so the second line says to press Start and then Goal (just Start
+        // if Goal is already on).
         touchHint.draw(
             canvas,
-            if (sim.isGoalEnabled) "Tap between the blue goal and the particles to place obstacles"
-            else "Tap between the blue goal and the particles to place obstacles, then press Goal"
+            "Tap between the blue goal and the particles to place obstacles\n" +
+                (if (sim.isGoalEnabled) "Then press Start" else "Then press Start, then Goal")
         )
     }
 }
