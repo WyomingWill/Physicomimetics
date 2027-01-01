@@ -106,6 +106,14 @@
                         android:layout_width="match_parent" android:layout_height="wrap_content"
                         android:valueFrom="1" android:valueTo="100" android:value="50" android:stepSize="1" />
 
+                    <!-- Obstacle Size is second on purpose: it is one of the first things a
+                         user wants to try after tapping the canvas to place obstacles. -->
+                    <TextView android:id="@+id/labelObstacleSize" android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:text="Obstacle Size: 10" android:textColor="#FFFFFF" android:layout_marginTop="8dp" />
+                    <com.google.android.material.slider.Slider android:id="@+id/sliderObstacleSize"
+                        android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:valueFrom="0" android:valueTo="100" android:value="10" android:stepSize="1" />
+
                     <TextView android:id="@+id/labelLJConstant" android:layout_width="match_parent" android:layout_height="wrap_content"
                         android:text="Lennard-Jones Constant: 10" android:textColor="#FFFFFF" android:layout_marginTop="8dp" />
                     <com.google.android.material.slider.Slider android:id="@+id/sliderLJConstant"
@@ -147,12 +155,6 @@
                     <com.google.android.material.slider.Slider android:id="@+id/sliderGoalForce"
                         android:layout_width="match_parent" android:layout_height="wrap_content"
                         android:valueFrom="0" android:valueTo="1" android:value="0.25" android:stepSize="0.01" />
-
-                    <TextView android:id="@+id/labelObstacleSize" android:layout_width="match_parent" android:layout_height="wrap_content"
-                        android:text="Obstacle Size: 10" android:textColor="#FFFFFF" android:layout_marginTop="8dp" />
-                    <com.google.android.material.slider.Slider android:id="@+id/sliderObstacleSize"
-                        android:layout_width="match_parent" android:layout_height="wrap_content"
-                        android:valueFrom="0" android:valueTo="100" android:value="10" android:stepSize="1" />
 
                 </LinearLayout>
             </ScrollView>

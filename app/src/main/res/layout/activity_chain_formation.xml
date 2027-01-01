@@ -96,6 +96,14 @@
                         android:layout_width="match_parent" android:layout_height="wrap_content"
                         android:valueFrom="2" android:valueTo="40" android:value="40" android:stepSize="1" />
 
+                    <!-- Obstacle Size is second on purpose: it is one of the first things a
+                         user wants to try after tapping the canvas to place obstacles. -->
+                    <TextView android:id="@+id/labelObstacleForce" android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:text="Obstacle Size: 20" android:textColor="#FFFFFF" android:layout_marginTop="8dp" />
+                    <com.google.android.material.slider.Slider android:id="@+id/sliderObstacleForce"
+                        android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:valueFrom="0" android:valueTo="100" android:value="20" android:stepSize="1" />
+
                     <TextView android:id="@+id/labelMajorAxis" android:layout_width="match_parent" android:layout_height="wrap_content"
                         android:text="Major Axis: 1000" android:textColor="#FFFFFF" android:layout_marginTop="8dp" />
                     <com.google.android.material.slider.Slider android:id="@+id/sliderMajorAxis"
@@ -138,11 +146,6 @@
                         android:layout_width="match_parent" android:layout_height="wrap_content"
                         android:valueFrom="5" android:valueTo="15" android:value="15" android:stepSize="1" />
 
-                    <TextView android:id="@+id/labelObstacleForce" android:layout_width="match_parent" android:layout_height="wrap_content"
-                        android:text="Obstacle Size: 20" android:textColor="#FFFFFF" android:layout_marginTop="8dp" />
-                    <com.google.android.material.slider.Slider android:id="@+id/sliderObstacleForce"
-                        android:layout_width="match_parent" android:layout_height="wrap_content"
-                        android:valueFrom="0" android:valueTo="100" android:value="20" android:stepSize="1" />
 
                     <TextView android:id="@+id/labelTicksPerUpdate" android:layout_width="match_parent" android:layout_height="wrap_content"
                         android:text="Ticks per Update: 1" android:textColor="#FFFFFF" android:layout_marginTop="8dp" />

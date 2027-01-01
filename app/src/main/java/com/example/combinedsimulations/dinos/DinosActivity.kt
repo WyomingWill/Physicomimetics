@@ -24,7 +24,7 @@ class DinosActivity : AppCompatActivity() {
 
         Toggle Min/Max switches between minimizing and maximizing chemical exposure.
 
-        Toggle Goal turns the pull toward the goal on and off.
+        Toggle Goal turns the attractive force on and off.
 
         Ticks per Update lets you run several simulation steps per screen update, since it can be slow at high dino/drone counts.
     """.trimIndent()

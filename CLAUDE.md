@@ -67,6 +67,10 @@ continuous days** before applying for production.
      the menu reminder and welcome card 2 no longer promise "Setup, then Start", since
      button names and the number of steps differ per simulation (Claude chose to change
      the wording rather than rename buttons; the owner had left both options open).
+   - **PR `v1.1-obstacle-size` (2027-01-01):** Obstacle Size moved up to second slider
+     in `newtonian`, `particle`, `chain` and mentioned in their How To text;
+     Bioluminescence How To now also says "Toggle Goal turns the attractive force on
+     and off".
    - **Main menu rotates: DONE in the same PR.** `MainMenuActivity` was
      `sensorPortrait`; the owner wants the menu to keep the orientation the device is
      held in when leaving a simulation, so it is now `fullSensor` like every other screen.
@@ -164,7 +168,7 @@ the app-wide conventions below from the start.
 - **No native ActionBar.** `AppTheme` in `themes.xml` extends `Theme.MaterialComponents.DayNight.NoActionBar`. Each screen's own name lives in its TabLayout's first tab (`android:text`), not a banner. Every simulation screen has three tabs: the simulation, **How To** (`howToContainer`/`howToText`, filled from the Activity's `howToText`: how to use it, one short paragraph per sentence) and **Info** (`infoContainer`/`infoText`, from `infoText`: WHAT IS IT? / HOW IT WORKS only). `ui/SimTabs.setup(tabLayout, pane0, pane1, pane2)` does the switching and gives the first tab half the width so long names are not cut off. Keep button names in the How To text identical to the real button labels. Rename a simulation → update the tab text, the menu button text, *and* `AndroidManifest.xml`'s `android:label` for that activity, all three, plus check the How To and Info tabs' own prose for self-references (grep for the old name — cross-references between modules' Info text are easy to miss).
 - **No momentum displays.** No `Lmx`/`Lmy`/`Angular momentum` readouts anywhere on screen. Underlying computation can still exist (e.g. `ChainSimulation`/`HoneycombSimulation` compute it faithfully, just never draw it) if a faithful port calls for it — "compute but don't display" is the pattern, confirmed acceptable.
 - **"Ticks per Update" slider**, range 1–50, default 1, on every module with a continuous run loop (`apo`, `dinos`, `chain`, `honeycomb`, `fluxotaxis`). Pattern: `repeat(ticksPerUpdate) { simulation.update() }` then `invalidate()`, fixed `delay(16)` — not a variable delay based on desired steps/sec.
-- **"Obstacle Size"**, never "Obstacle Force", in any user-facing label (internal field/variable names can stay whatever they were).
+- **"Obstacle Size"**, never "Obstacle Force", in any user-facing label (internal field/variable names can stay whatever they were). Where the user can change the size of tapped obstacles (`newtonian`, `particle`, `chain`), the Obstacle Size slider is the **second** slider, right after Number of Particles, and the How To tab mentions it (owner request 2027-01-01: it should not be buried at the bottom). The plume map's "Obstacle size (area basis)" is a map-generation setting and stays in its Map group.
 - **No red "current center of mass" dot.** `perfect/` is the one exception — its red dots are a historical *trail*, a different feature, deliberately kept and even made denser (10x, then the density-tuning constant) earlier in this project's history.
 - **Shared display helpers live in `ui/` (added for version 1.1). Use them in any new module:**
   - `ui/StatsOverlay`: the only way to draw statistics text on a canvas. Text is 12sp
