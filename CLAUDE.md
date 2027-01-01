@@ -103,9 +103,10 @@ continuous days** before applying for production.
      that a tap then is wasted, because Setup wipes obstacles (and resets the APO
      optimum). So the hint now appears **when Setup is pressed**, for 8 seconds or
      until the first touch, and again on every Setup. Wording: `newtonian`/`particle`
-     "Tap between the blue goal and the particles to place obstacles, then press Goal"
-     (the owner's idea; ", then press Goal" was added by Claude because the goal force
-     is off by default, and is omitted when Goal is already on); `chain` "Tap near the
+     two lines, "Tap between the blue goal and the particles to place obstacles" and
+     "Then press Start, then Goal" (the owner's idea and his correction: Start comes
+     before Goal; the second line is just "Then press Start" when Goal is already on;
+     a `\n` in the hint text forces the line break); `chain` "Tap near the
      particles to place obstacles"; `apo` "Tap anywhere to move the optimum" (owner's
      wording). `fluxotaxis` has **no** hint: the owner said the status line at the
      bottom already says it.
