@@ -6,6 +6,7 @@ import android.graphics.Color
 import android.graphics.Paint
 import android.util.AttributeSet
 import android.view.View
+import com.example.combinedsimulations.ui.StatsOverlay
 import kotlin.math.min
 
 class HoneycombSimulationView @JvmOverloads constructor(
@@ -20,7 +21,7 @@ class HoneycombSimulationView @JvmOverloads constructor(
     private val classBPaint = Paint().apply { color = Color.YELLOW; style = Paint.Style.FILL; isAntiAlias = true }
     private val edgePaint = Paint().apply { color = Color.rgb(0x4F, 0xA9, 0x7C); style = Paint.Style.STROKE; strokeWidth = 2f; isAntiAlias = true }
     private val backgroundPaint = Paint().apply { color = Color.BLACK; style = Paint.Style.FILL }
-    private val textPaint = Paint().apply { color = Color.WHITE; textSize = 30f; isAntiAlias = true }
+    private val stats = StatsOverlay(context)
 
     private var scaleX = 1f
     private var scaleY = 1f
@@ -78,12 +79,11 @@ class HoneycombSimulationView @JvmOverloads constructor(
             canvas.drawCircle(x, y, dotRadius, if (p.isClassA) classAPaint else classBPaint)
         }
 
-        drawText(canvas, "Particles: " + sim.getParticles().size, 10f, 30f)
-        drawText(canvas, String.format("G Phase Transition: %.2f", sim.getG()), 10f, 60f)
-        drawText(canvas, "Honeycomb Edges: " + sim.edges.size, 10f, 90f)
-    }
-
-    private fun drawText(canvas: Canvas, text: String, x: Float, y: Float) {
-        canvas.drawText(text, x, y, textPaint)
+        stats.draw(
+            canvas, width, height,
+            "Particles: " + sim.getParticles().size,
+            String.format("G Phase Transition: %.2f", sim.getG()),
+            "Honeycomb Edges: " + sim.edges.size
+        )
     }
 }

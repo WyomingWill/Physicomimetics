@@ -4,6 +4,8 @@ import android.content.Context
 import android.graphics.*
 import android.util.AttributeSet
 import android.view.View
+import com.example.combinedsimulations.ui.StatsOverlay
+import com.example.combinedsimulations.ui.onOff
 
 class DinosSimulationView @JvmOverloads constructor(
     context: Context,
@@ -24,9 +26,7 @@ class DinosSimulationView @JvmOverloads constructor(
     private val dinoPaint = Paint().apply { color = Color.YELLOW; style = Paint.Style.FILL; isAntiAlias = true }
     private val goalPaint = Paint().apply { color = Color.rgb(135, 206, 235); style = Paint.Style.FILL; isAntiAlias = true }
     private val trailPaint = Paint().apply { color = Color.RED; style = Paint.Style.FILL; isAntiAlias = true }
-    private val textPaint = Paint().apply { color = Color.WHITE; textSize = 22f; isAntiAlias = true }
-    private val textBgPaint = Paint().apply { color = Color.BLACK; style = Paint.Style.FILL }
-    private val textBounds = Rect()
+    private val stats = StatsOverlay(context)
 
     private var scale = 1f
     private var offsetX = 0f
@@ -82,12 +82,15 @@ class DinosSimulationView @JvmOverloads constructor(
             canvas.drawCircle(x, y, 5f, dronePaint)
         }
 
-        drawText(canvas, "Drones: " + sim.drones.size, 10f, 24f)
-        drawText(canvas, "Dinos: " + sim.dinos.size, 10f, 48f)
-        drawText(canvas, "Goal On: " + sim.goalEnabled, 10f, 72f)
-        drawText(canvas, "Minimize: " + sim.minimizeChemical, 10f, 96f)
-        drawText(canvas, "Done: " + sim.allDone, 10f, 120f)
-        drawText(canvas, String.format("Avg Chemical: %.4f", sim.averageChemicalSeen()), 10f, 144f)
+        stats.draw(
+            canvas, width, height,
+            "Drones: " + sim.drones.size,
+            "Dinos: " + sim.dinos.size,
+            "Goal: " + onOff(sim.goalEnabled),
+            "Minimize: " + onOff(sim.minimizeChemical),
+            "Done: " + (if (sim.allDone) "yes" else "no"),
+            String.format("Avg Chemical: %.4f", sim.averageChemicalSeen())
+        )
     }
 
     private fun updateChemicalBitmap(sim: DinosSimulation) {
@@ -103,11 +106,5 @@ class DinosSimulationView @JvmOverloads constructor(
             }
         }
         chemBitmap.setPixels(pixelBuffer, 0, gridSize, 0, 0, gridSize, gridSize)
-    }
-
-    private fun drawText(canvas: Canvas, text: String, x: Float, y: Float) {
-        textPaint.getTextBounds(text, 0, text.length, textBounds)
-        canvas.drawRect(x - 2, y - textBounds.height() - 2f, x + textBounds.width() + 2f, y + 2f, textBgPaint)
-        canvas.drawText(text, x, y, textPaint)
     }
 }

@@ -16,6 +16,9 @@
              "Move Drones" fit on one line per word in four-button rows. -->
         <item name="android:paddingStart">6dp</item>
         <item name="android:paddingEnd">6dp</item>
+        <!-- Tighter than the Material default (about 0.09), which spread capital
+             letters so far apart that longer labels broke in the middle of a word. -->
+        <item name="android:letterSpacing">0.03</item>
     </style>
 
     <style name="Widget.Fluxo.Slider" parent="Widget.MaterialComponents.Slider">

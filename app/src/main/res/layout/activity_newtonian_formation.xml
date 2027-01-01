@@ -34,7 +34,7 @@
         android:layout_height="0dp"
         android:layout_weight="1">
 
-        <LinearLayout
+        <com.example.combinedsimulations.ui.SimulationPaneLayout
             android:id="@+id/interfaceContainer"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
@@ -73,21 +73,25 @@
                             android:layout_weight="1" android:text="Clear" android:layout_marginStart="4dp" />
                     </LinearLayout>
 
+                    <!-- Five buttons: each is as wide as its own label plus an equal share
+                         of the spare space (wrap_content with a weight), so long labels
+                         such as Formation get more room than Add. ButtonRows.fitAll()
+                         then shrinks the text of the whole row if it still does not fit. -->
                     <LinearLayout android:baselineAligned="false"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:orientation="horizontal"
                         android:layout_marginTop="8dp">
 
-                        <Button android:id="@+id/btnAddParticle" android:layout_width="0dp" android:layout_height="match_parent"
+                        <Button android:id="@+id/btnAddParticle" android:layout_width="wrap_content" android:layout_height="match_parent" android:minWidth="0dp"
                             android:layout_weight="1" android:text="Add" android:textSize="12sp" android:layout_marginEnd="4dp" />
-                        <Button android:id="@+id/btnRemoveParticle" android:layout_width="0dp" android:layout_height="match_parent"
+                        <Button android:id="@+id/btnRemoveParticle" android:layout_width="wrap_content" android:layout_height="match_parent" android:minWidth="0dp"
                             android:layout_weight="1" android:text="Remove" android:textSize="12sp" android:layout_marginStart="4dp" android:layout_marginEnd="4dp" />
-                        <Button android:id="@+id/btnDisableParticle" android:layout_width="0dp" android:layout_height="match_parent"
+                        <Button android:id="@+id/btnDisableParticle" android:layout_width="wrap_content" android:layout_height="match_parent" android:minWidth="0dp"
                             android:layout_weight="1" android:text="Disable" android:textSize="12sp" android:layout_marginStart="4dp" android:layout_marginEnd="4dp" />
-                        <Button android:id="@+id/btnToggleFormation" android:layout_width="0dp" android:layout_height="match_parent"
+                        <Button android:id="@+id/btnToggleFormation" android:layout_width="wrap_content" android:layout_height="match_parent" android:minWidth="0dp"
                             android:layout_weight="1" android:text="Formation" android:textSize="12sp" android:layout_marginStart="4dp" android:layout_marginEnd="4dp" />
-                        <Button android:id="@+id/btnToggleGoal" android:layout_width="0dp" android:layout_height="match_parent"
+                        <Button android:id="@+id/btnToggleGoal" android:layout_width="wrap_content" android:layout_height="match_parent" android:minWidth="0dp"
                             android:layout_weight="1" android:text="Goal" android:textSize="12sp" android:layout_marginStart="4dp" />
                     </LinearLayout>
 
@@ -148,7 +152,7 @@
                 </LinearLayout>
             </ScrollView>
 
-        </LinearLayout>
+        </com.example.combinedsimulations.ui.SimulationPaneLayout>
 
         <ScrollView
             android:id="@+id/infoContainer"

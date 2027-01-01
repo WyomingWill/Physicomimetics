@@ -8,6 +8,7 @@ import android.widget.Spinner
 import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.lifecycleScope
 import com.example.combinedsimulations.R
+import com.example.combinedsimulations.ui.ButtonRows
 import com.example.combinedsimulations.fluxotaxis.sim.CptAlgorithm
 import com.example.combinedsimulations.fluxotaxis.sim.Scenario
 import com.google.android.material.slider.Slider
@@ -60,6 +61,7 @@ class FluxotaxisActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_fluxotaxis)
+        ButtonRows.fitAll(findViewById(android.R.id.content))
 
         simulationView = findViewById(R.id.simulationView)
         simulation = FluxotaxisSimulation()

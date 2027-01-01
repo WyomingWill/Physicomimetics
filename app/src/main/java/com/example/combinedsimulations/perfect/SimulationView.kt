@@ -4,6 +4,8 @@ import android.content.Context
 import android.graphics.*
 import android.util.AttributeSet
 import android.view.View
+import com.example.combinedsimulations.ui.StatsOverlay
+import com.example.combinedsimulations.ui.onOff
 import kotlin.math.min
 
 class SimulationView @JvmOverloads constructor(
@@ -17,7 +19,7 @@ class SimulationView @JvmOverloads constructor(
     private val whitePaint = Paint().apply { color = Color.WHITE; style = Paint.Style.FILL; isAntiAlias = true }
     private val yellowPaint = Paint().apply { color = Color.YELLOW; style = Paint.Style.FILL; isAntiAlias = true }
     private val backgroundPaint = Paint().apply { color = Color.BLACK; style = Paint.Style.FILL }
-    private val textPaint = Paint().apply { color = Color.WHITE; textSize = 30f; isAntiAlias = true }
+    private val stats = StatsOverlay(context)
 
     private var scaleX = 1f
     private var scaleY = 1f
@@ -57,11 +59,10 @@ class SimulationView @JvmOverloads constructor(
             canvas.drawCircle(x, y, 2f, paint)
         }
 
-        drawText(canvas, "Particles: " + sim.getParticles().size, 10f, 30f)
-        drawText(canvas, "Square: " + sim.isSquareFormation, 10f, 60f)
-    }
-
-    private fun drawText(canvas: Canvas, text: String, x: Float, y: Float) {
-        canvas.drawText(text, x, y, textPaint)
+        stats.draw(
+            canvas, width, height,
+            "Particles: " + sim.getParticles().size,
+            "Square: " + onOff(sim.isSquareFormation)
+        )
     }
 }

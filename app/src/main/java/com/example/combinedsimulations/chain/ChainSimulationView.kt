@@ -6,6 +6,7 @@ import android.graphics.Color
 import android.graphics.Paint
 import android.util.AttributeSet
 import android.view.View
+import com.example.combinedsimulations.ui.StatsOverlay
 import kotlin.math.min
 
 class ChainSimulationView @JvmOverloads constructor(
@@ -20,7 +21,7 @@ class ChainSimulationView @JvmOverloads constructor(
     private val obstaclePaint = Paint().apply { color = Color.GREEN; style = Paint.Style.FILL; isAntiAlias = true }
     private val initialComPaint = Paint().apply { color = Color.YELLOW; style = Paint.Style.FILL; isAntiAlias = true }
     private val backgroundPaint = Paint().apply { color = Color.BLACK; style = Paint.Style.FILL }
-    private val textPaint = Paint().apply { color = Color.WHITE; textSize = 30f; isAntiAlias = true }
+    private val stats = StatsOverlay(context)
 
     private var scaleX = 1f
     private var scaleY = 1f
@@ -78,12 +79,11 @@ class ChainSimulationView @JvmOverloads constructor(
             canvas.drawCircle(x, y, 3f, whitePaint)
         }
 
-        drawText(canvas, "Particles: " + sim.getParticles().size, 10f, 30f)
-        drawText(canvas, "Obstacles: " + sim.getObstacles().size, 10f, 60f)
-        drawText(canvas, String.format("Max Distance: %.1f", sim.maxDistance), 10f, 90f)
-    }
-
-    private fun drawText(canvas: Canvas, text: String, x: Float, y: Float) {
-        canvas.drawText(text, x, y, textPaint)
+        stats.draw(
+            canvas, width, height,
+            "Particles: " + sim.getParticles().size,
+            "Obstacles: " + sim.getObstacles().size,
+            String.format("Max Distance: %.1f", sim.maxDistance)
+        )
     }
 }

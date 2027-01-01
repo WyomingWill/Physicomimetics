@@ -4,6 +4,7 @@ import android.content.Context
 import android.graphics.*
 import android.util.AttributeSet
 import android.view.View
+import com.example.combinedsimulations.ui.StatsOverlay
 
 class ApoSimulationView @JvmOverloads constructor(
     context: Context,
@@ -26,9 +27,7 @@ class ApoSimulationView @JvmOverloads constructor(
     private val optimumPaint = Paint().apply { color = Color.BLUE; style = Paint.Style.FILL; isAntiAlias = true }
     private val trailPaint = Paint().apply { color = Color.rgb(200, 0, 200); style = Paint.Style.FILL; isAntiAlias = true }
     private val backgroundPaint = Paint().apply { color = Color.BLACK; style = Paint.Style.FILL }
-    private val textPaint = Paint().apply { color = Color.WHITE; textSize = 24f; isAntiAlias = true }
-    private val textBgPaint = Paint().apply { color = Color.BLACK; style = Paint.Style.FILL }
-    private val textBounds = Rect()
+    private val stats = StatsOverlay(context)
 
     private var scale = 1f
     private var offsetX = 0f
@@ -93,9 +92,12 @@ class ApoSimulationView @JvmOverloads constructor(
             canvas.drawCircle(x, y, 6f, robotPaint)
         }
 
-        drawText(canvas, "Robots: " + sim.robots.size, 10f, 26f)
-        drawText(canvas, "Zoom: " + sim.zoom, 10f, 52f)
-        drawText(canvas, String.format("Distance to Optimum: %.3f", sim.apomin), 10f, 78f)
+        stats.draw(
+            canvas, width, height,
+            "Robots: " + sim.robots.size,
+            "Zoom: " + sim.zoom,
+            String.format("Distance to Optimum: %.3f", sim.apomin)
+        )
     }
 
     private fun updateFitnessBitmap(sim: ApoSimulation) {
@@ -112,11 +114,5 @@ class ApoSimulationView @JvmOverloads constructor(
             }
         }
         fitnessBitmap.setPixels(pixelBuffer, 0, gridSize, 0, 0, gridSize, gridSize)
-    }
-
-    private fun drawText(canvas: Canvas, text: String, x: Float, y: Float) {
-        textPaint.getTextBounds(text, 0, text.length, textBounds)
-        canvas.drawRect(x - 2, y - textBounds.height() - 2f, x + textBounds.width() + 2f, y + 2f, textBgPaint)
-        canvas.drawText(text, x, y, textPaint)
     }
 }

@@ -4,6 +4,8 @@ import android.content.Context
 import android.graphics.*
 import android.util.AttributeSet
 import android.view.View
+import com.example.combinedsimulations.ui.StatsOverlay
+import com.example.combinedsimulations.ui.onOff
 import kotlin.math.min
 
 class SimulationView @JvmOverloads constructor(
@@ -20,7 +22,7 @@ class SimulationView @JvmOverloads constructor(
     private val goalPaint = Paint().apply { color = Color.rgb(135, 206, 235); style = Paint.Style.FILL; isAntiAlias = true }
     private val obstaclePaint = Paint().apply { color = Color.GREEN; style = Paint.Style.FILL; isAntiAlias = true }
     private val backgroundPaint = Paint().apply { color = Color.BLACK; style = Paint.Style.FILL }
-    private val textPaint = Paint().apply { color = Color.WHITE; textSize = 30f; isAntiAlias = true }
+    private val stats = StatsOverlay(context)
 
     private var scaleX = 1f
     private var scaleY = 1f
@@ -45,8 +47,7 @@ class SimulationView @JvmOverloads constructor(
         simulation?.let { sim ->
             // See HoneycombSimulationView for the full explanation: deriving scale from
             // width alone assumes this view's height can accommodate worldHeight at
-            // that scale, but the view has a fixed small height (260dp) while its width
-            // spans the device -- content overflows vertically and gets silently
+            // that scale, but the view can be much wider than it is tall -- content overflows vertically and gets silently
             // clipped, which reads as horizontal stretching even though nothing was
             // actually stretched.
             scaleX = min(w / sim.getWorldWidth(), h / sim.getWorldHeight())
@@ -62,8 +63,6 @@ class SimulationView @JvmOverloads constructor(
         canvas.drawRect(0f, 0f, width.toFloat(), height.toFloat(), backgroundPaint)
 
         val sim = simulation ?: return
-
-        println(scaleX)
 
         for (goal in sim.getGoals()) {
             val x = goal.position.x * scaleX + offsetX
@@ -91,14 +90,13 @@ class SimulationView @JvmOverloads constructor(
             canvas.drawCircle(x, y, 2f, paint)
         }
 
-        drawText(canvas, "Particles: " + sim.getParticles().size, 10f, 30f)
-        drawText(canvas, "Disabled: " + sim.disabledCount, 10f, 60f)
-        drawText(canvas, "Obstacles: " + sim.getObstacles().size, 10f, 90f)
-        drawText(canvas, "Square: " + sim.isSquareFormation, 10f, 120f)
-        drawText(canvas, "Goal: " + sim.isGoalEnabled, 10f, 150f)
-    }
-
-    private fun drawText(canvas: Canvas, text: String, x: Float, y: Float) {
-        canvas.drawText(text, x, y, textPaint)
+        stats.draw(
+            canvas, width, height,
+            "Particles: " + sim.getParticles().size,
+            "Disabled: " + sim.disabledCount,
+            "Obstacles: " + sim.getObstacles().size,
+            "Square: " + onOff(sim.isSquareFormation),
+            "Goal: " + onOff(sim.isGoalEnabled)
+        )
     }
 }

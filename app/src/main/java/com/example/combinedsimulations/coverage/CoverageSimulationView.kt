@@ -4,6 +4,7 @@ import android.content.Context
 import android.graphics.*
 import android.util.AttributeSet
 import android.view.View
+import com.example.combinedsimulations.ui.StatsOverlay
 
 class CoverageSimulationView @JvmOverloads constructor(
     context: Context,
@@ -18,7 +19,7 @@ class CoverageSimulationView @JvmOverloads constructor(
     private val greenPaint = Paint().apply { color = Color.GREEN; style = Paint.Style.FILL }
     private val redPaint = Paint().apply { color = Color.RED; style = Paint.Style.FILL }
     private val yellowPaint = Paint().apply { color = Color.YELLOW; style = Paint.Style.STROKE; strokeWidth = 4f }
-    private val textPaint = Paint().apply { color = Color.WHITE; textSize = 30f; isAntiAlias = true }
+    private val stats = StatsOverlay(context)
     private val gridLinePaint = Paint().apply { color = Color.BLACK; style = Paint.Style.STROKE; strokeWidth = 2f }
 
     private var scale = 1f
@@ -107,20 +108,12 @@ class CoverageSimulationView @JvmOverloads constructor(
     }
 
     private fun drawStats(canvas: Canvas, sim: UniformCoverageSimulation) {
-        drawText(canvas, "Agents: " + sim.getAgents().size, 10f, 30f)
-        drawText(canvas, "Ticks: " + sim.ticks, 10f, 60f)
-        drawText(canvas, String.format("Deviation: %.4f", sim.getUniformityDeviation()), 10f, 90f)
-        drawText(canvas, String.format("Theoretical MFP: %.1f", sim.getTheoreticalMeanFreePath()), 10f, 120f)
-    }
-
-    private fun drawText(canvas: Canvas, text: String, x: Float, y: Float) {
-        val bgPaint = Paint().apply {
-            color = Color.BLACK
-            style = Paint.Style.FILL
-        }
-        val bounds = Rect()
-        textPaint.getTextBounds(text, 0, text.length, bounds)
-        canvas.drawRect(x - 2, y - bounds.height() - 2f, x + bounds.width() + 2f, y + 2f, bgPaint)
-        canvas.drawText(text, x, y, textPaint)
+        stats.draw(
+            canvas, width, height,
+            "Agents: " + sim.getAgents().size,
+            "Ticks: " + sim.ticks,
+            String.format("Deviation: %.4f", sim.getUniformityDeviation()),
+            String.format("Theoretical MFP: %.1f", sim.getTheoreticalMeanFreePath())
+        )
     }
 }

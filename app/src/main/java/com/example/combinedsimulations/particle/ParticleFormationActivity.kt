@@ -8,6 +8,8 @@ import androidx.lifecycle.lifecycleScope
 import com.google.android.material.slider.Slider
 import com.google.android.material.tabs.TabLayout
 import com.example.combinedsimulations.R
+import com.example.combinedsimulations.ui.ButtonRows
+import com.example.combinedsimulations.ui.SimulationPaneLayout
 import kotlinx.coroutines.*
 
 class ParticleFormationActivity : AppCompatActivity() {
@@ -32,10 +34,14 @@ class ParticleFormationActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_particle_formation)
+        ButtonRows.fitAll(findViewById(android.R.id.content))
 
         simulationView = findViewById(R.id.simulationView)
         simulation = ParticleSimulation()
         simulationView.setSimulation(simulation)
+        // Tell the layout the shape of the world (wider than tall) so it can size the canvas.
+        findViewById<SimulationPaneLayout>(R.id.interfaceContainer).worldAspect =
+            simulation.getWorldWidth() / simulation.getWorldHeight()
 
         setupTabs()
         setupControls()

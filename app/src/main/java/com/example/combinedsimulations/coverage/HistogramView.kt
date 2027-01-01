@@ -4,6 +4,7 @@ import android.content.Context
 import android.graphics.*
 import android.util.AttributeSet
 import android.view.View
+import com.example.combinedsimulations.ui.StatsOverlay
 
 class HistogramView @JvmOverloads constructor(
     context: Context,
@@ -17,7 +18,7 @@ class HistogramView @JvmOverloads constructor(
     private val greenPaint = Paint().apply { color = Color.GREEN; style = Paint.Style.FILL }
     private val redPaint = Paint().apply { color = Color.RED; style = Paint.Style.FILL }
     private val backgroundPaint = Paint().apply { color = Color.BLACK; style = Paint.Style.FILL }
-    private val textPaint = Paint().apply { color = Color.WHITE; textSize = 24f; isAntiAlias = true }
+    private val textPaint = Paint().apply { color = Color.WHITE; textSize = StatsOverlay.textSizePx(context); isAntiAlias = true }
     private val idealLinePaint = Paint().apply {
         color = Color.YELLOW
         style = Paint.Style.STROKE
@@ -36,12 +37,15 @@ class HistogramView @JvmOverloads constructor(
 
         val sim = simulation ?: return
 
+        // All text positions follow the text size (set in sp), not fixed pixel counts.
+        val ts = textPaint.textSize
+
         val cellCounts = sim.getCellCounts()
         val ticks = sim.ticks
         val numAgents = sim.getAgents().size
 
         if (ticks == 0L || numAgents == 0) {
-            canvas.drawText("Run simulation to see histogram", 20f, height / 2f, textPaint)
+            canvas.drawText("Run simulation to see histogram", ts, height / 2f, textPaint)
             return
         }
 
@@ -50,7 +54,7 @@ class HistogramView @JvmOverloads constructor(
 
         val barWidth = width / 9f
         val maxHeight = height - 0f
-        val baseY = height - 30f
+        val baseY = height - ts * 1.4f
 
         val idealY = baseY - (5 * idealProportion * maxHeight).toFloat()
         canvas.drawLine(0f, idealY, width.toFloat(), idealY, idealLinePaint)
@@ -69,13 +73,13 @@ class HistogramView @JvmOverloads constructor(
             }
 
             canvas.drawRect(x + 2, y, x + barWidth - 2, baseY, paint)
-            canvas.drawText("" + i, x + barWidth / 2 - 10f, baseY + 25f, textPaint)
+            val digit = "" + i
+            canvas.drawText(digit, x + barWidth / 2 - textPaint.measureText(digit) / 2, baseY + ts * 1.1f, textPaint)
         }
 
-        canvas.drawText("Distribution of Coverage", 10f, 25f, textPaint)
+        canvas.drawText("Distribution of Coverage", ts * 0.5f, ts * 1.2f, textPaint)
 
-        textPaint.textSize = 24f
-        canvas.drawText(String.format("Ideal: %.4f", idealProportion), width - 150f, idealY - 5f, textPaint)
-        textPaint.textSize = 24f
+        val ideal = String.format("Ideal: %.4f", idealProportion)
+        canvas.drawText(ideal, width - textPaint.measureText(ideal) - ts * 0.5f, idealY - ts * 0.3f, textPaint)
     }
 }
