@@ -26,7 +26,7 @@ class ApoActivity : AppCompatActivity() {
 
         Noise controls how unreliable each fitness reading is; Zoom In reveals finer structure in the landscape (Reset Zoom returns to normal).
 
-        Ticks per Update lets you run several simulation steps per screen update, since it can be slow at high robot counts.
+        Speed runs several simulation steps per screen update, so everything happens faster; it does not change the physics.
 
         Distance to Optimum, shown on screen, tracks how close the formation's center of mass currently is to the true optimum.
     """.trimIndent()
@@ -134,7 +134,7 @@ class ApoActivity : AppCompatActivity() {
         findViewById<Slider>(R.id.sliderTicksPerUpdate).addOnChangeListener { _, value, _ ->
             ticksPerUpdate = value.toInt()
             findViewById<android.widget.TextView>(R.id.labelTicksPerUpdate).text =
-                "Ticks per Update: " + value.toInt()
+                "Speed: " + value.toInt() + "x"
         }
 
         simulationView.setOnTouchListener { v, event ->

@@ -18,7 +18,7 @@ class UniformCoverageActivity : AppCompatActivity() {
     private lateinit var simulation: UniformCoverageSimulation
     private var simulationJob: Job? = null
 
-    private var Delay = 33
+    private var ticksPerUpdate = 1
 
     // Shown on the "How To" tab. One short paragraph per sentence so it can be skimmed.
     private val howToText = """
@@ -26,7 +26,9 @@ class UniformCoverageActivity : AppCompatActivity() {
 
         The histogram below shows how evenly each of the nine regions has been visited - the colored bars should approach the yellow dashed "ideal" line over time.
 
-        Mean Free Path Length controls how far an agent travels before turning; Delay controls simulation speed (lower is faster).
+        Mean Free Path Length controls how far an agent travels before turning.
+
+        Speed runs several simulation steps per screen update, so everything happens faster; it does not change the physics.
     """.trimIndent()
 
     // Shown on the "Info" tab: what the model is and how it works.
@@ -98,22 +100,24 @@ class UniformCoverageActivity : AppCompatActivity() {
                 "Mean Free Path Length: " + value.toInt()
         }
 
-        findViewById<Slider>(R.id.sliderDelay).addOnChangeListener { _, value, _ ->
-            Delay = value.toInt()
-            findViewById<android.widget.TextView>(R.id.labelDelay).text =
-                String.format("Delay: %d", value.toInt())
+        findViewById<Slider>(R.id.sliderTicksPerUpdate).addOnChangeListener { _, value, _ ->
+            ticksPerUpdate = value.toInt()
+            findViewById<android.widget.TextView>(R.id.labelTicksPerUpdate).text =
+                "Speed: " + value.toInt() + "x"
         }
     }
 
     private fun startSimulation() {
         simulationJob = lifecycleScope.launch {
             while (isActive) {
-                simulation.update()
+                // Same pattern as the other simulations: several physics steps per
+                // screen update, then a fixed short pause. Speed never alters a step.
+                repeat(ticksPerUpdate) { simulation.update() }
                 withContext(Dispatchers.Main) {
                     simulationView.invalidate()
                     histogramView.invalidate()
                 }
-                delay(Delay.toLong())
+                delay(16)
             }
         }
     }

@@ -143,7 +143,7 @@ class FluxotaxisActivity : AppCompatActivity() {
         }
         findViewById<Slider>(R.id.sliderSpeed).addOnChangeListener { _, value, _ ->
             ticksPerUpdate = value.toInt()
-            findViewById<android.widget.TextView>(R.id.labelSpeed).text = "Ticks per Update: " + value.toInt()
+            findViewById<android.widget.TextView>(R.id.labelSpeed).text = "Speed: " + value.toInt() + "x"
         }
 
         findViewById<SwitchMaterial>(R.id.switchVectors).setOnCheckedChangeListener { _, checked ->
