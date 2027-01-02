@@ -15,7 +15,11 @@ His machine: Ubuntu, Android Studio, project cloned at
 `~/AndroidStudioProjects/Physicomimetics-play`; Samsung phone and tablet for testing;
 moves files to devices with KDE Connect.
 
-**Status as of 2026-12-31:** Release `1 (1.0)` on the **Closed testing (Alpha)** track was
+**Status as of 2027-01-01:** Release `2 (1.1)` was uploaded to Closed testing (Alpha) and
+sent for review on 2027-01-01 (in review; not yet confirmed as published). Do not assume it
+is live: ask the owner, or have him check "Last published on" in Publishing overview.
+
+**Version 1.0 history:** Release `1 (1.0)` on the **Closed testing (Alpha)** track was
 approved and published on 2026-12-04 ("Available to selected testers"; managed publishing
 is off, so approved changes go live automatically, often without an obvious email; check
 the bell notifications or "Last published on" in Publishing overview). This answered
@@ -38,9 +42,9 @@ continuous days** before applying for production.
 
 **Next steps:**
 1. Reach 12+ testers (aim for 14-15); note the date the 12th joins (+14 days).
-2. Ship one small update during the 14 days (shows active maintenance).
-   `versionCode` 2 / `versionName` "1.1" are already set in `app/build.gradle` (done in
-   the display-fixes PR); do not bump again until 1.1 has been uploaded. Planned contents (agreed 2026-12-31), prompted by tester feedback
+2. Version 1.1 (the update during the test, shows active maintenance): all PRs merged,
+   uploaded and sent for review 2027-01-01. "Awaiting the owner's test" in the items below
+   is historical. The next upload needs `versionCode` 3. Contents (agreed 2026-12-31), prompted by tester feedback
    that people try the simulations without reading the Info tab, and that touch
    features (tapping the canvas to place goals/agents/obstacles) are undiscoverable:
    - **Welcome / intro: DONE in code (PR `v1.1-welcome-landscape`, 2027-01-01), awaiting
@@ -138,8 +142,13 @@ continuous days** before applying for production.
    Yearly: check Play's target API requirement (raised each August).
 
 **Release rules:**
+- Uploading a bundle only makes a draft. The owner must click Next, then Save on the
+  "Preview and confirm" page; only then does Publishing overview show "Send changes for
+  review" (he got stuck here on 2027-01-01 with an empty Publishing overview).
+- Release notes are limited to 500 characters per language.
+- "2 of 4 enhancements active" on the upload page is optional Play extras; left as is.
 - `applicationId` is permanent on Play. Do not change it. The Kotlin `namespace` can stay.
-- **Every upload needs a higher `versionCode`** in `app/build.gradle` (1 is used). Bump
+- **Every upload needs a higher `versionCode`** in `app/build.gradle` (1 and 2 are used). Bump
   `versionCode` and `versionName` (e.g. 2 / "1.1") for each Play update.
 - `targetSdk`/`compileSdk` 36 (Play requirement for new apps and updates since 2026-08-31).
 - Signing: upload key `~/keys/physicomimetics-upload.jks` on the owner's machine, alias
